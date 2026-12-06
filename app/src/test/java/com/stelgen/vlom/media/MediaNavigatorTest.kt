@@ -37,9 +37,9 @@ class MediaNavigatorTest {
 
     @Test
     fun `pop removes last segment`() {
-        assertEquals(emptyList(), MediaNavigator.pop(emptyList()))
+        assertEquals(emptyList<String>(), MediaNavigator.pop(emptyList()))
         assertEquals(listOf("music"), MediaNavigator.pop(listOf("music", "artist")))
-        assertEquals(emptyList(), MediaNavigator.pop(listOf("music")))
+        assertEquals(emptyList<String>(), MediaNavigator.pop(listOf("music")))
     }
 
     @Test
@@ -51,8 +51,8 @@ class MediaNavigatorTest {
 
     @Test
     fun `decode path splits into segments`() {
-        assertEquals(emptyList(), MediaNavigator.decodePath(""))
-        assertEquals(emptyList(), MediaNavigator.decodePath("   "))
+        assertEquals(emptyList<String>(), MediaNavigator.decodePath(""))
+        assertEquals(emptyList<String>(), MediaNavigator.decodePath("   "))
         assertEquals(listOf("music"), MediaNavigator.decodePath("music"))
         assertEquals(listOf("music", "artist"), MediaNavigator.decodePath("music/artist"))
     }

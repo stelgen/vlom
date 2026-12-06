@@ -4,6 +4,7 @@ import android.content.ContentResolver
 import android.database.Cursor
 import android.provider.MediaStore
 import android.content.res.Resources
+import com.stelgen.vlom.R
 
 /**
  * TASK-06: локальный источник медиаконтента на базе MediaStore.
