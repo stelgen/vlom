@@ -64,10 +64,10 @@ object SkinCatalog {
         themeSkins[theme]?.get(tile.id) ?: builtin[tile.id]
 
     /** Скин тайла для темы по умолчанию (синий референс). */
-    fun forTile(tile: HomeTile): TileSkin? = forTile(tile, ThemeManager.BLUE.id)
+    fun forTile(tile: HomeTile): TileSkin? = forTile(tile, ThemeManager.Theme.BLUE.id)
 
     /** Иконка фокусного тайла (для тайтлов без FOCUS-картинки). */
     fun focusIcon(tile: HomeTile, theme: String): String? = forTile(tile, theme)?.nofocus
 
-    fun focusIcon(tile: HomeTile): String? = focusIcon(tile, ThemeManager.BLUE.id)
+    fun focusIcon(tile: HomeTile): String? = focusIcon(tile, ThemeManager.Theme.BLUE.id)
 }

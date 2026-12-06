@@ -27,7 +27,7 @@ class SkinCatalogTest {
         assertEquals("black/nofocus.png", blackSkin?.nofocus)
 
         // синяя тема — по-прежнему встроенный референс
-        val blueSkin = SkinCatalog.forTile(music, ThemeManager.BLUE.id)
+        val blueSkin = SkinCatalog.forTile(music, ThemeManager.Theme.BLUE.id)
         assertEquals("type10_STARTMENU.QUICKLINK.MUSIC.FOCUS.PNG.png", blueSkin?.focus)
         assertEquals("type10_STARTMENU.QUICKLINK.MUSIC.NOFOCUS.PNG.png", blueSkin?.nofocus)
     }
@@ -48,8 +48,8 @@ class SkinCatalogTest {
     @Test
     fun `unknown tile returns null for any theme`() {
         val unknown = HomeTile("builtin.unknown", "Неизвестно", builtIn = true)
-        assertNull(SkinCatalog.forTile(unknown, ThemeManager.BLACK.id))
-        assertNull(SkinCatalog.forTile(unknown, ThemeManager.GREEN.id))
+        assertNull(SkinCatalog.forTile(unknown, ThemeManager.Theme.BLACK.id))
+        assertNull(SkinCatalog.forTile(unknown, ThemeManager.Theme.GREEN.id))
     }
 
     @Test
