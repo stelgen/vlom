@@ -2,10 +2,10 @@ package com.stelgen.vlom.media
 
 /**
  * TASK-06b: чистый хелпер путей SMB (JVM, без jcifs).
- * Парсит smb://[user[:pass]@]host[:port]/share/path в компоненты,
- * склеивает/нормализует пути, вычисляет родительский путь.
+ * SmbPathSpec — компоненты smb://[user[:pass]@]host[:port]/share/path;
+ * SmbPath — утилиты парсинга/склейки/нормализации.
  */
-data class SmbPath(
+data class SmbPathSpec(
     val user: String? = null,
     val password: String? = null,
     val host: String,
@@ -19,7 +19,7 @@ object SmbPath {
     private const val SMB_PREFIX = "smb://"
 
     /** Распарсить smb:// URL. Бросает IllegalArgumentException при неверном формате. */
-    fun parse(url: String): SmbPath {
+    fun parse(url: String): SmbPathSpec {
         val trimmed = url.trim()
         if (!trimmed.startsWith(SMB_PREFIX, ignoreCase = true)) {
             throw IllegalArgumentException("not an smb URL: $url")
@@ -67,22 +67,35 @@ object SmbPath {
         val share = if (segments.isEmpty()) "" else segments.first()
         val path = if (segments.size > 1) segments.drop(1).joinToString("/") else ""
 
-        return SmbPath(user = user, password = password, host = host, port = port,
+        return SmbPathSpec(user = user, password = password, host = host, port = port,
             share = share, path = path)
     }
 
-    /** Построить smb:// URL из компонентов. */
-    fun build(smb: SmbPath): String {
+    /** Построить smb:// URL из компонентов (с credentials, если есть). */
+    fun build(smb: SmbPathSpec): String {
         val sb = StringBuilder("smb://")
-        if (smb.user.isNotBlank()) {
-            sb.append(smb.user)
-            if (smb.password.isNotBlank()) sb.append(":").append(smb.password)
+        val user = smb.user
+        if (!user.isNullOrBlank()) {
+            sb.append(user)
+            if (!smb.password.isNullOrBlank()) sb.append(":").append(smb.password)
             sb.append("@")
         }
         sb.append(smb.host)
         if (smb.port != 445) sb.append(":").append(smb.port)
         sb.append("/").append(smb.share)
         if (smb.path.isNotBlank()) sb.append("/").append(smb.path)
+        return sb.toString()
+    }
+
+    /** URL для jcifs SmbFile: без credentials (учётка уходит через CIFSContext), со слэшем в конце. */
+    fun fileUrl(smb: SmbPathSpec, dirPath: String): String {
+        val sb = StringBuilder("smb://")
+        sb.append(smb.host)
+        if (smb.port != 445) sb.append(":").append(smb.port)
+        sb.append("/").append(smb.share)
+        val dir = normalize(dirPath)
+        if (dir.isNotBlank()) sb.append("/").append(dir)
+        sb.append("/")
         return sb.toString()
     }
 

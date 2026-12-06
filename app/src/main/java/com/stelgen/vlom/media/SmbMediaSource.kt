@@ -1,34 +1,38 @@
 package com.stelgen.vlom.media
 
-import jcifs.NtlmPasswordAuthenticator
-import jcifs.context.BaseContext
+import jcifs.CIFSContext
 import jcifs.config.PropertyConfiguration
+import jcifs.context.BaseContext
+import jcifs.smb.NtlmPasswordAuthenticator
 import jcifs.smb.SmbFile
+import java.io.IOException
+import java.util.Properties
 
 /**
  * TASK-06b: источник медиаконтента SMB через jcifs-ng.
- * CIFSContext конфигурируется через BaseContext + NtlmPasswordAuthenticator
- * (credentials не попадают в логи). Ошибки -> IOException, UI уже имеет
- * мягкий экран. URL SmbFileには trailing slash для директорий.
+ * Credentials НЕ попадают в URL/логи — только через CIFSContext.
+ * Реальный API jcifs-ng 2.1.10: BaseContext(Configuration),
+ * NtlmPasswordAuthenticator(domain, user, pass), withCredentials(),
+ * withGuestCrendentials() (имя с опечаткой — такое в библиотеке).
  */
-class SmbMediaSource(private val smbPath: SmbPath) : MediaSource {
+class SmbMediaSource(private val spec: SmbPathSpec) : MediaSource {
 
     override val categories: List<MediaCategory> =
-        listOf(MediaCategory("smb", "SMB: ${smbPath.share}"))
+        listOf(MediaCategory("smb", "SMB: ${spec.share}"))
 
     override fun list(parentPath: String?): List<MediaEntry> {
         val ctx = buildContext()
         val dirPath = SmbPath.normalize(parentPath ?: "")
-        val url = "smb://" + authority() + "/" + smbPath.share + "/" +
-            (if (dirPath.isNotBlank()) dirPath + "/" else "")
+        val url = SmbPath.fileUrl(spec, dirPath)
         val dir = SmbFile(url, ctx)
-        if (!dir.exists()) throw java.io.IOException("SMB path not found: $url")
-        if (!dir.isDirectory) throw java.io.IOException("SMB path is not a directory: $url")
+        if (!dir.exists()) throw IOException("SMB path not found: $url")
+        if (!dir.isDirectory) throw IOException("SMB path is not a directory: $url")
 
-        return dir.listFiles().mapNotNull { file ->
-            val name = file.getName()
-            if (name.isBlank() || name == "." || name == "..") null
-            else {
+        return dir.listFiles().orEmpty().mapNotNull { file ->
+            val name = file.name.removeSuffix("/")
+            if (name.isBlank()) {
+                null
+            } else {
                 val type = if (file.isDirectory) MediaType.FOLDER else MediaType.FILE
                 val size = if (type == MediaType.FILE) file.length() else null
                 MediaEntry(name = name, type = type,
@@ -37,23 +41,13 @@ class SmbMediaSource(private val smbPath: SmbPath) : MediaSource {
         }
     }
 
-    private fun authority(): String {
-        val sb = StringBuilder(smbPath.host)
-        if (smbPath.port != 445) sb.append(":").append(smbPath.port)
-        return sb.toString()
-    }
-
-    private fun buildContext(): jcifs.context.CIFSContext {
-        val props = PropertyConfiguration()
-        if (smbPath.port != 445) {
-            props.set("jcifs.tcp.port", smbPath.port.toString())
-        }
-        val base = BaseContext(props)
-        return if (smbPath.user.isNotBlank()) {
-            val auth = NtlmPasswordAuthenticator("", smbPath.user, smbPath.password ?: "")
-            base.withCredentials(auth)
+    private fun buildContext(): CIFSContext {
+        val base = BaseContext(PropertyConfiguration(Properties()))
+        val user = spec.user
+        return if (user.isNullOrBlank()) {
+            base.withGuestCrendentials()
         } else {
-            base.withGuestCreds()
+            base.withCredentials(NtlmPasswordAuthenticator("", user, spec.password ?: ""))
         }
     }
 }
