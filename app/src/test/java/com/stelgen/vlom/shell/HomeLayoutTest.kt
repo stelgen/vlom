@@ -37,10 +37,18 @@ class HomeLayoutTest {
     fun `stripe tileScale does not change cell centers or pitch`() {
         val p1 = HomeLayout.stripe(4, 1, 1.0f)
         val p2 = HomeLayout.stripe(4, 1, 1.1f)
-        assertEquals(p1[0].x, p2[0].x, 0.5f)
-        assertEquals(p1[1].x, p2[1].x, 0.5f)
-        // центры по-прежнему на шаге pitch = TILE_W + GAP
-        assertEquals(HomeLayout.TILE_W + HomeLayout.GAP, p2[1].x - p2[0].x, 0.5f)
+        // центры ячеек (x + w/2) не меняются при смене tileScale
+        for (i in p1.indices) {
+            val c1 = p1[i].x + p1[i].width / 2f
+            val c2 = p2[i].x + p2[i].width / 2f
+            assertEquals(c1, c2, 0.5f)
+        }
+        // расстояние между центрами соседей = pitch = TILE_W + GAP (не зависит от scale)
+        assertEquals(
+            HomeLayout.TILE_W + HomeLayout.GAP,
+            (p2[1].x + p2[1].width / 2f) - (p2[0].x + p2[0].width / 2f),
+            0.5f,
+        )
     }
 
     @Test
