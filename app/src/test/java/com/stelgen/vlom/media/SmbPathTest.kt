@@ -86,7 +86,7 @@ class SmbPathTest {
     @Test
     fun `normalize removes dot segments`() {
         assertEquals("a/b", SmbPath.normalize("a/./b"))
-        assertEquals("a", SmbPath.normalize("a/../b"))
+        assertEquals("b", SmbPath.normalize("a/../b"))
         assertEquals("", SmbPath.normalize("."))
         assertEquals("a/b/c", SmbPath.normalize("a//b///c"))
     }
