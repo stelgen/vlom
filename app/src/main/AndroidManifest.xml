@@ -78,6 +78,25 @@
             android:screenOrientation="landscape"
             android:configChanges="orientation|screenSize|keyboardHidden" />
 
+        <!-- TASK-05: нативный экран сетки камер Frigate (основной) -->
+        <activity
+            android:name=".frigate.FrigateTileActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- TASK-05: полноэкранный live камеры (снапшот + HLS/WebView-фоллбек) -->
+        <activity
+            android:name=".frigate.FrigateLiveActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
+        <!-- TASK-05: WebView-фоллбек для живого потока -->
+        <activity
+            android:name=".web.WebViewFallbackActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
         <activity
             android:name=".ui.WebActivity"
             android:exported="false"

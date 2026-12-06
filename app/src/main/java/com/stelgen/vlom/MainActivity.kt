@@ -12,7 +12,7 @@ import com.stelgen.vlom.shell.CrashGuardInstaller
 import com.stelgen.vlom.shell.SharedPreferencesTileStore
 import com.stelgen.vlom.shell.TileRepository
 import com.stelgen.vlom.shell.TileSettings
-import com.stelgen.vlom.ui.FrigateActivity
+import com.stelgen.vlom.frigate.FrigateTileActivity
 import com.stelgen.vlom.ui.HomeView
 import com.stelgen.vlom.ui.RecoveryActivity
 import com.stelgen.vlom.ui.SettingsActivity
@@ -80,7 +80,7 @@ class MainActivity : Activity() {
                             Intent(this, SettingsActivity::class.java), REQUEST_SETTINGS,
                         )
                     BuiltInTiles.FRIGATE ->
-                        startActivity(Intent(this, FrigateActivity::class.java))
+                        startActivity(Intent(this, FrigateTileActivity::class.java))
                     BuiltInTiles.WEATHER ->
                         startActivity(Intent(this, WeatherActivity::class.java))
                     // Музыка/Картинки/Видео — внутренние экраны (медиабраузер, backlog v2)

@@ -49,6 +49,21 @@
     <string name="frigate_open">Открыть</string>
     <string name="frigate_no_url">Нет адреса сайта</string>
 
+    <!-- TASK-05: нативный экран камер Frigate -->
+    <string name="frigate_grid_title">Камеры Frigate</string>
+    <string name="frigate_grid_hint">Д-pad — выбрать камеру, Enter —живое видео</string>
+    <string name="frigate_config_title">Настройка Frigate</string>
+    <string name="frigate_config_hint">Адрес не задан</string>
+    <string name="frigate_loading">Загрузка камер…</string>
+    <string name="frigate_no_cameras">Камеры не найдены</string>
+    <string name="frigate_error_title">Ошибка: %1$s</string>
+    <string name="frigate_error_network">Не удалось получить данные с сервера: %1$s</string>
+    <string name="frigate_retry">Повторить</string>
+    <string name="frigate_live_title">Живое видео</string>
+    <string name="frigate_live_updated">Обновлено</string>
+    <string name="frigate_live_error">Ошибка кадра: %1$s</string>
+    <string name="frigate_open_hls">Открыть поток (HLS)</string>
+
     <string name="add_site">+ Добавить сайт</string>
     <string name="add_site_title">Адрес сайта</string>
     <string name="site_url_hint">https://example.com</string>
