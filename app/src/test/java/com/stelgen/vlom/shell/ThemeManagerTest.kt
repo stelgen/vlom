@@ -28,7 +28,7 @@ class ThemeManagerTest {
     }
 
     @Test
-    fun `applyAccentOverride null returns base unchanged (same instance)`() {
+    fun `applyAccentOverride null returns base unchanged same instance`() {
         val base = ThemeManager.palette(ThemeManager.Theme.BLUE)
         assertSame(base, ThemeManager.applyAccentOverride(base, null))
     }

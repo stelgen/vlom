@@ -11,14 +11,14 @@ import org.junit.Test
 class HomeLayoutTest {
 
     @Test
-    fun `stripe default tileScale 1.0 keeps original focus scale`() {
+    fun `stripe default tileScale 1_0 keeps original focus scale`() {
         val p = HomeLayout.stripe(3, 1)
         assertEquals(HomeLayout.FOCUS_SCALE, p[1].scale, 0.001f)
         assertEquals(HomeLayout.NEIGHBOUR_SCALE, p[0].scale, 0.001f)
     }
 
     @Test
-    fun `stripe tileScale 0.9 scales every cell down`() {
+    fun `stripe tileScale 0_9 scales every cell down`() {
         val p = HomeLayout.stripe(3, 1, 0.9f)
         assertEquals(HomeLayout.FOCUS_SCALE * 0.9f, p[1].scale, 0.001f)
         assertEquals(HomeLayout.NEIGHBOUR_SCALE * 0.9f, p[0].scale, 0.001f)
@@ -27,7 +27,7 @@ class HomeLayoutTest {
     }
 
     @Test
-    fun `stripe tileScale 1.1 scales every cell up`() {
+    fun `stripe tileScale 1_1 scales every cell up`() {
         val p = HomeLayout.stripe(3, 1, 1.1f)
         assertEquals(HomeLayout.FOCUS_SCALE * 1.1f, p[1].scale, 0.001f)
         assertEquals(HomeLayout.NEIGHBOUR_SCALE * 1.1f, p[0].scale, 0.001f)
@@ -56,7 +56,7 @@ class HomeLayoutTest {
     }
 
     @Test
-    fun `stripe out-of-range focus is safe with tileScale`() {
+    fun `stripe out_of_range focus is safe with tileScale`() {
         val p = HomeLayout.stripe(3, 99, 0.9f)
         assertTrue(p.isNotEmpty())
     }
