@@ -3,6 +3,7 @@ package com.stelgen.vlom.ui
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -12,10 +13,12 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
+import android.widget.Toast
 import com.stelgen.vlom.R
 import com.stelgen.vlom.shell.AppRepository
 import com.stelgen.vlom.shell.BuiltInTiles
 import com.stelgen.vlom.shell.HomeTile
+import com.stelgen.vlom.shell.SettingsBackup
 import com.stelgen.vlom.shell.SharedPreferencesTileStore
 import com.stelgen.vlom.shell.ThemeManager
 import com.stelgen.vlom.shell.TileIconProvider
@@ -32,6 +35,12 @@ class SettingsActivity : Activity() {
     private lateinit var store: SharedPreferencesTileStore
     private lateinit var settings: TileSettings
     private lateinit var adapter: TileAdapter
+    private var pendingExportJson: String? = null
+
+    companion object {
+        private const val REQ_EXPORT = 1001
+        private const val REQ_IMPORT = 1002
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -77,6 +86,39 @@ class SettingsActivity : Activity() {
             }
         }
         root.addView(themeBtn)
+
+        // S2.4: бэкап/восстановление настроек
+        val exportBtn = Button(this).apply {
+            text = getString(R.string.settings_export)
+            textSize = 20f
+            setOnClickListener {
+                pendingExportJson = SettingsBackup.encode(
+                    settings,
+                    ThemeManager.current(context).id,
+                    currentCity(),
+                )
+                val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    setType("application/json")
+                    putExtra(Intent.EXTRA_TITLE, getString(R.string.settings_backup_filename))
+                }
+                startActivityForResult(intent, REQ_EXPORT)
+            }
+        }
+        root.addView(exportBtn)
+
+        val importBtn = Button(this).apply {
+            text = getString(R.string.settings_import)
+            textSize = 20f
+            setOnClickListener {
+                val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    setType("application/json")
+                }
+                startActivityForResult(intent, REQ_IMPORT)
+            }
+        }
+        root.addView(importBtn)
 
         val listView = ListView(this).apply {
             adapter = TileAdapter().also { adapter = it }
@@ -156,4 +198,55 @@ class SettingsActivity : Activity() {
     }
 
     private fun px(dp: Int): Int = (dp * resources.displayMetrics.density).toInt()
+
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode != Activity.RESULT_OK || data == null) return
+        val uri = data.data ?: return
+        when (requestCode) {
+            REQ_EXPORT -> {
+                val json = pendingExportJson ?: return
+                pendingExportJson = null
+                try {
+                    contentResolver.openOutputStream(uri)?.use { out ->
+                        out.write(json.toByteArray(Charsets.UTF_8))
+                    }
+                    toast(R.string.settings_export_done)
+                } catch (e: Exception) {
+                    toast(R.string.settings_export_error)
+                }
+            }
+            REQ_IMPORT -> {
+                try {
+                    contentResolver.openInputStream(uri)?.use { input ->
+                        val json = input.bufferedReader().readText()
+                        SettingsBackup.decode(json)?.let { backup ->
+                            settings = backup.tiles
+                            store.save(settings)
+                            ThemeManager.set(
+                                this,
+                                ThemeManager.Theme.fromId(backup.themeId),
+                            )
+                            getSharedPreferences("vlom_weather", MODE_PRIVATE).edit()
+                                .putString("city", backup.city)
+                                .apply()
+                            toast(R.string.settings_import_done)
+                        } ?: run {
+                            toast(R.string.settings_import_error)
+                        }
+                    } ?: run {
+                        toast(R.string.settings_import_error)
+                    }
+                } catch (e: Exception) {
+                    toast(R.string.settings_import_error)
+                }
+            }
+        }
+    }
+
+    private fun currentCity(): String? =
+        getSharedPreferences("vlom_weather", MODE_PRIVATE).getString("city", null)
+
+    private fun toast(resId: Int) = Toast.makeText(this, getString(resId), Toast.LENGTH_SHORT).show()
 }

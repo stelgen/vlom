@@ -7,6 +7,15 @@
     <string name="settings_done">Готово</string>
     <string name="settings_theme">Тема: %1$s (нажмите для смены)</string>
 
+    <!-- S2.4: бэкап/восстановление настроек -->
+    <string name="settings_export">Экспорт настроек</string>
+    <string name="settings_import">Импорт настроек</string>
+    <string name="settings_backup_filename">vlom_backup.json</string>
+    <string name="settings_export_done">Настройки экспортированы</string>
+    <string name="settings_export_error">Ошибка экспорта настроек</string>
+    <string name="settings_import_done">Настройки восстановлены</string>
+    <string name="settings_import_error">Ошибка импорта: битый или неизвестный файл</string>
+
     <string name="recovery_title">VLOM: режим восстановления</string>
     <string name="recovery_message">Лаунчер завершался с ошибкой несколько раз подряд.\nВыберите действие:</string>
     <string name="recovery_stock">Открыть стоковый лаунчер</string>
