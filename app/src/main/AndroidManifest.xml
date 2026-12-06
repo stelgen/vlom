@@ -103,6 +103,12 @@
             android:exported="false"
             android:screenOrientation="landscape" />
 
+        <!-- TASK-07: видеоплеер-заглушка (системный проигрыватель / WebView) -->
+        <activity
+            android:name=".media.VideoActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
         <activity
             android:name=".ui.WebActivity"
             android:exported="false"

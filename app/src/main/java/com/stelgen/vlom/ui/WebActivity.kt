@@ -2,6 +2,7 @@ package com.stelgen.vlom.ui
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.ViewGroup
@@ -10,6 +11,8 @@ import android.webkit.WebViewClient
 import android.widget.LinearLayout
 import android.widget.Toast
 import com.stelgen.vlom.R
+import com.stelgen.vlom.media.VideoActivity
+import com.stelgen.vlom.media.VideoRouter
 
 /**
  * S3.3 (B1-B4): веб-тайтл — произвольный сайт во встроенном браузере.
@@ -31,6 +34,18 @@ class WebActivity : Activity() {
             Toast.makeText(this, getString(R.string.frigate_no_url), Toast.LENGTH_SHORT).show()
             finish()
             return
+        }
+
+        // TASK-07: видеоссылки открываются в VideoActivity, иначе — WebView
+        when (VideoRouter.route(url)) {
+            VideoRouter.Route.DIRECT, VideoRouter.Route.HLS, VideoRouter.Route.DASH -> {
+                startActivity(Intent(this, VideoActivity::class.java).apply {
+                    putExtra(VideoActivity.EXTRA_URL, url)
+                })
+                finish()
+                return
+            }
+            VideoRouter.Route.WEB -> { /* продолжаем в WebView */ }
         }
 
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }

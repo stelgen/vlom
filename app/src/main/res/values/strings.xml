@@ -75,6 +75,11 @@
     <string name="media_error_load">Ошибка загрузки: %1$s</string>
     <string name="media_player_soon">Воспроизведение файла %1$s — скоро</string>
 
+    <!-- TASK-07: видеороутинг (заглушка плеера) -->
+    <string name="video_no_url">Не указан адрес видео</string>
+    <string name="video_open_system">Открыть в системном проигрывателе</string>
+    <string name="video_no_player">Нет приложения для воспроизведения</string>
+
     <string name="add_site">+ Добавить сайт</string>
     <string name="add_site_title">Адрес сайта</string>
     <string name="site_url_hint">https://example.com</string>

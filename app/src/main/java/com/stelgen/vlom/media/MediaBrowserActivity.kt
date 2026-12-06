@@ -125,7 +125,10 @@ class MediaBrowserActivity : Activity() {
                 refresh()
             }
             MediaType.FILE -> {
-                showMessage(getString(R.string.media_player_soon, entry.name))
+                val intent = Intent(ctx, VideoActivity::class.java).apply {
+                    putExtra(VideoActivity.EXTRA_URL, entry.path)
+                }
+                ctx.startActivity(intent)
             }
         }
     }
