@@ -51,8 +51,9 @@ class HomeView(
     private val entryTransition = PageTransition(TransitionType.ENTER, durationMs = 350)
     private var hasEntryLayer = false
     private var entryLayerId = 0
+    private val theme = ThemeManager.current(context).id
     private val icons = TileIconProvider(context)
-    private val skins = SkinBitmaps(context)
+    private val skins = SkinBitmaps(context, theme)
     private val bgRect = RectF()
     private val tileRect = RectF()
     private val scale = DesignScale()
@@ -201,7 +202,7 @@ class HomeView(
     private fun drawTile(canvas: Canvas, tile: HomeTile, p: HomeLayout.Placement, focused: Boolean) {
         val rect = tileRect
         rect.set(p.x, p.y, p.x + p.width, p.y + p.height)
-        val skin = SkinCatalog.forTile(tile)
+        val skin = SkinCatalog.forTile(tile, theme)
 
         if (focused) {
             // S4.1: большой стеклянный тайл фокуса — оригинальный PNG (аспект 1:1 с ячейкой)

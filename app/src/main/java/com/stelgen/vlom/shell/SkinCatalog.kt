@@ -1,9 +1,9 @@
 package com.stelgen.vlom.shell
 
 /**
- * S4.1: каталог скинов — соответствие тайтлов оригинальным PNG-ресурсам ehres.
+ * S4.1+S4.3: каталог скинов тайлов с поддержкой тем.
  *
- * Факты из ресурсов (проверено по размерам IHDR):
+ * Факты из ресурсов (проверено по размерам IHDR / DIB-заголовкам):
  *  - QUICKLINK.<N>.FOCUS = 258×145 — большой стеклянный тайл фокуса (графика+текст вшиты);
  *  - QUICKLINK.<N>.NOFOCUS = 162×91 — маленькая иконка не-фокусного состояния;
  *  - QUICKLINK.BACKGROUND = 258×145 — общий фон фокусного тайла (для тайтлов
@@ -11,6 +11,11 @@ package com.stelgen.vlom.shell
  *  - COMMON.BACKGROUND = 500×300 — фон страницы.
  *
  * Все пути — относительно assets/images/<theme>/.
+ *
+ * Скины загружаются по активной теме. Если для темы нет собственного скина тайла,
+ * используется фолбэк на синий референс (builtin). Это гарантирует, что переключение
+ * темы Black/Green не оставляет тайтл без скина, даже когда собственные скины ещё не
+ * сконвертированы из bins (см. TASK-01 и tools/convert_bins.py).
  */
 object SkinCatalog {
 
@@ -23,6 +28,7 @@ object SkinCatalog {
     val homeBackground = "type10_COMMON.BACKGROUND.PNG.png"
     val focusBackground = "$QL.BACKGROUND$PNG"
 
+    /** Синий референс (фолбэк для любой темы, если нет собственного скина темы). */
     private val builtin = mapOf(
         BuiltInTiles.MUSIC to TileSkin("$QL.MUSIC.FOCUS$PNG", "$QL.MUSIC.NOFOCUS$PNG"),
         BuiltInTiles.PICTURES to TileSkin("$QL.PICTURES.FOCUS$PNG", "$QL.PICTURES.NOFOCUS$PNG"),
@@ -33,8 +39,35 @@ object SkinCatalog {
         BuiltInTiles.WEATHER to TileSkin(null, "$QL.EXTRAS.NOFOCUS$PNG"),
     )
 
-    fun forTile(tile: HomeTile): TileSkin? = builtin[tile.id]
+    /**
+     * Переопределения скинов под конкретную тему: themeId -> tileId -> TileSkin.
+     * Заполняется при инициализации оболочки (например, после сканирования
+     * assets/images/<theme>/ или конвертации bins через tools/convert_bins.py).
+     */
+    private val themeSkins = mutableMapOf<String, MutableMap<String, TileSkin>>()
+
+    /**
+     * Регистрирует скины темы. Ключ tileId — HomeTile.id (builtin.* или id
+     * приложения/веб-тайтла).
+     */
+    fun registerThemeSkins(theme: String, skins: Map<String, TileSkin>) {
+        themeSkins[theme] = skins.toMutableMap()
+    }
+
+    /**
+     * Скин тайла для темы.
+     * @param theme id темы (ThemeManager.Theme.id: "blue"/"black"/"green").
+     * @return TileSkin для темы, или встроенный синий фолбэк, если для темы нет
+     *         собственной записи, или null, если тайтл не известен каталогу.
+     */
+    fun forTile(tile: HomeTile, theme: String): TileSkin? =
+        themeSkins[theme]?.get(tile.id) ?: builtin[tile.id]
+
+    /** Скин тайла для темы по умолчанию (синий референс). */
+    fun forTile(tile: HomeTile): TileSkin? = forTile(tile, ThemeManager.BLUE.id)
 
     /** Иконка фокусного тайла (для тайтлов без FOCUS-картинки). */
-    fun focusIcon(tile: HomeTile): String? = forTile(tile)?.nofocus
+    fun focusIcon(tile: HomeTile, theme: String): String? = forTile(tile, theme)?.nofocus
+
+    fun focusIcon(tile: HomeTile): String? = focusIcon(tile, ThemeManager.BLUE.id)
 }

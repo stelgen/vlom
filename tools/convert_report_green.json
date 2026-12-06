@@ -1,0 +1,2787 @@
+{
+  "src_dir": "/home/ot/docker/opencode/workspace/wmc-src/ehres.green",
+  "out_dir": "app/src/main/assets/images/green",
+  "total": 149,
+  "converted": 2,
+  "skipped": 147,
+  "files": [
+    {
+      "file": "10_None.bin",
+      "size": 82792,
+      "out": "10_None.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "52494646"
+    },
+    {
+      "file": "14_1.bin",
+      "size": 188,
+      "out": "14_1.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "00000100"
+    },
+    {
+      "file": "14_10.bin",
+      "size": 118,
+      "out": "14_10.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "00000100"
+    },
+    {
+      "file": "14_2.bin",
+      "size": 146,
+      "out": "14_2.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "00000100"
+    },
+    {
+      "file": "14_3.bin",
+      "size": 174,
+      "out": "14_3.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "00000100"
+    },
+    {
+      "file": "14_4.bin",
+      "size": 174,
+      "out": "14_4.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "00000100"
+    },
+    {
+      "file": "14_5.bin",
+      "size": 174,
+      "out": "14_5.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "00000100"
+    },
+    {
+      "file": "14_6.bin",
+      "size": 174,
+      "out": "14_6.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "00000100"
+    },
+    {
+      "file": "14_7.bin",
+      "size": 174,
+      "out": "14_7.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "00000100"
+    },
+    {
+      "file": "14_8.bin",
+      "size": 174,
+      "out": "14_8.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "00000100"
+    },
+    {
+      "file": "14_9.bin",
+      "size": 174,
+      "out": "14_9.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "00000100"
+    },
+    {
+      "file": "14_None.bin",
+      "size": 20,
+      "out": "14_None.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "00000100"
+    },
+    {
+      "file": "16_1.bin",
+      "size": 1116,
+      "out": "16_1.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "5c043400"
+    },
+    {
+      "file": "23_None.bin",
+      "size": 1718,
+      "out": "23_None.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "3c4d636d"
+    },
+    {
+      "file": "3_1.bin",
+      "size": 1640,
+      "out": "3_1.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 48,
+        "height": 96,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 1152,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2408
+    },
+    {
+      "file": "3_10.bin",
+      "size": 9640,
+      "out": "3_10.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 48,
+        "height": 96,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 9600,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 18472
+    },
+    {
+      "file": "3_100.bin",
+      "size": 2216,
+      "out": "3_100.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 1024,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 3112
+    },
+    {
+      "file": "3_101.bin",
+      "size": 1736,
+      "out": "3_101.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 576,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 2216
+    },
+    {
+      "file": "3_102.bin",
+      "size": 1544,
+      "out": "3_102.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 400,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1864
+    },
+    {
+      "file": "3_103.bin",
+      "size": 1384,
+      "out": "3_103.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_104.bin",
+      "size": 4264,
+      "out": "3_104.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 4224,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 8232
+    },
+    {
+      "file": "3_105.bin",
+      "size": 2440,
+      "out": "3_105.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 2400,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 4648
+    },
+    {
+      "file": "3_106.bin",
+      "size": 1720,
+      "out": "3_106.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1680,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 3240
+    },
+    {
+      "file": "3_107.bin",
+      "size": 1128,
+      "out": "3_107.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_108.bin",
+      "size": 304,
+      "out": "3_108.png",
+      "status": "converted",
+      "reason": null,
+      "width": 32,
+      "height": 64
+    },
+    {
+      "file": "3_109.bin",
+      "size": 176,
+      "out": "3_109.png",
+      "status": "converted",
+      "reason": null,
+      "width": 16,
+      "height": 32
+    },
+    {
+      "file": "3_11.bin",
+      "size": 4264,
+      "out": "3_11.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 4224,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 8232
+    },
+    {
+      "file": "3_110.bin",
+      "size": 744,
+      "out": "3_110.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 512,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 1128
+    },
+    {
+      "file": "3_111.bin",
+      "size": 296,
+      "out": "3_111.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 128,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 360
+    },
+    {
+      "file": "3_112.bin",
+      "size": 2216,
+      "out": "3_112.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 1024,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 3112
+    },
+    {
+      "file": "3_113.bin",
+      "size": 1384,
+      "out": "3_113.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_114.bin",
+      "size": 4264,
+      "out": "3_114.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 4224,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 8232
+    },
+    {
+      "file": "3_115.bin",
+      "size": 1128,
+      "out": "3_115.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_116.bin",
+      "size": 1384,
+      "out": "3_116.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_117.bin",
+      "size": 1128,
+      "out": "3_117.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_118.bin",
+      "size": 1384,
+      "out": "3_118.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_119.bin",
+      "size": 1128,
+      "out": "3_119.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_12.bin",
+      "size": 2440,
+      "out": "3_12.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 2400,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 4648
+    },
+    {
+      "file": "3_120.bin",
+      "size": 2216,
+      "out": "3_120.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 1024,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 3112
+    },
+    {
+      "file": "3_121.bin",
+      "size": 1384,
+      "out": "3_121.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_122.bin",
+      "size": 4264,
+      "out": "3_122.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 4224,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 8232
+    },
+    {
+      "file": "3_123.bin",
+      "size": 1128,
+      "out": "3_123.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_124.bin",
+      "size": 1640,
+      "out": "3_124.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 48,
+        "height": 96,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 1152,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2408
+    },
+    {
+      "file": "3_125.bin",
+      "size": 744,
+      "out": "3_125.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 512,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 1128
+    },
+    {
+      "file": "3_126.bin",
+      "size": 488,
+      "out": "3_126.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 288,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 680
+    },
+    {
+      "file": "3_127.bin",
+      "size": 296,
+      "out": "3_127.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 128,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 360
+    },
+    {
+      "file": "3_128.bin",
+      "size": 3752,
+      "out": "3_128.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 48,
+        "height": 96,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 2304,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 5672
+    },
+    {
+      "file": "3_129.bin",
+      "size": 2216,
+      "out": "3_129.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 1024,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 3112
+    },
+    {
+      "file": "3_13.bin",
+      "size": 1128,
+      "out": "3_13.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_130.bin",
+      "size": 1736,
+      "out": "3_130.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 576,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 2216
+    },
+    {
+      "file": "3_131.bin",
+      "size": 1384,
+      "out": "3_131.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_133.bin",
+      "size": 9640,
+      "out": "3_133.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 48,
+        "height": 96,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 9600,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 18472
+    },
+    {
+      "file": "3_134.bin",
+      "size": 4264,
+      "out": "3_134.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 4224,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 8232
+    },
+    {
+      "file": "3_135.bin",
+      "size": 2440,
+      "out": "3_135.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 2400,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 4648
+    },
+    {
+      "file": "3_136.bin",
+      "size": 1128,
+      "out": "3_136.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_137.bin",
+      "size": 9640,
+      "out": "3_137.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 48,
+        "height": 96,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 0,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 18472
+    },
+    {
+      "file": "3_14.bin",
+      "size": 1640,
+      "out": "3_14.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 48,
+        "height": 96,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 1152,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2408
+    },
+    {
+      "file": "3_15.bin",
+      "size": 744,
+      "out": "3_15.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 512,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 1128
+    },
+    {
+      "file": "3_16.bin",
+      "size": 296,
+      "out": "3_16.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 128,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 360
+    },
+    {
+      "file": "3_17.bin",
+      "size": 3752,
+      "out": "3_17.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 48,
+        "height": 96,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 2304,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 5672
+    },
+    {
+      "file": "3_18.bin",
+      "size": 2216,
+      "out": "3_18.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 1024,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 3112
+    },
+    {
+      "file": "3_19.bin",
+      "size": 1384,
+      "out": "3_19.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_2.bin",
+      "size": 744,
+      "out": "3_2.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 512,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 1128
+    },
+    {
+      "file": "3_21.bin",
+      "size": 9640,
+      "out": "3_21.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 48,
+        "height": 96,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 9600,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 18472
+    },
+    {
+      "file": "3_22.bin",
+      "size": 4264,
+      "out": "3_22.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 4224,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 8232
+    },
+    {
+      "file": "3_23.bin",
+      "size": 1128,
+      "out": "3_23.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_24.bin",
+      "size": 744,
+      "out": "3_24.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 512,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 1128
+    },
+    {
+      "file": "3_25.bin",
+      "size": 488,
+      "out": "3_25.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 288,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 680
+    },
+    {
+      "file": "3_26.bin",
+      "size": 424,
+      "out": "3_26.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 240,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 584
+    },
+    {
+      "file": "3_27.bin",
+      "size": 296,
+      "out": "3_27.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 128,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 360
+    },
+    {
+      "file": "3_28.bin",
+      "size": 2216,
+      "out": "3_28.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 1024,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 3112
+    },
+    {
+      "file": "3_29.bin",
+      "size": 1736,
+      "out": "3_29.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 576,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 2216
+    },
+    {
+      "file": "3_3.bin",
+      "size": 488,
+      "out": "3_3.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 288,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 680
+    },
+    {
+      "file": "3_30.bin",
+      "size": 1544,
+      "out": "3_30.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 400,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1864
+    },
+    {
+      "file": "3_31.bin",
+      "size": 1384,
+      "out": "3_31.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_32.bin",
+      "size": 4264,
+      "out": "3_32.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 4224,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 8232
+    },
+    {
+      "file": "3_33.bin",
+      "size": 2440,
+      "out": "3_33.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 2400,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 4648
+    },
+    {
+      "file": "3_34.bin",
+      "size": 1720,
+      "out": "3_34.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1680,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 3240
+    },
+    {
+      "file": "3_35.bin",
+      "size": 1128,
+      "out": "3_35.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_36.bin",
+      "size": 744,
+      "out": "3_36.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 512,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 1128
+    },
+    {
+      "file": "3_37.bin",
+      "size": 488,
+      "out": "3_37.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 288,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 680
+    },
+    {
+      "file": "3_38.bin",
+      "size": 424,
+      "out": "3_38.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 240,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 584
+    },
+    {
+      "file": "3_39.bin",
+      "size": 296,
+      "out": "3_39.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 128,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 360
+    },
+    {
+      "file": "3_4.bin",
+      "size": 296,
+      "out": "3_4.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 128,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 360
+    },
+    {
+      "file": "3_40.bin",
+      "size": 2216,
+      "out": "3_40.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 1024,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 3112
+    },
+    {
+      "file": "3_41.bin",
+      "size": 1736,
+      "out": "3_41.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 576,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 2216
+    },
+    {
+      "file": "3_42.bin",
+      "size": 1544,
+      "out": "3_42.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 400,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1864
+    },
+    {
+      "file": "3_43.bin",
+      "size": 1384,
+      "out": "3_43.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_44.bin",
+      "size": 4264,
+      "out": "3_44.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 4224,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 8232
+    },
+    {
+      "file": "3_45.bin",
+      "size": 2440,
+      "out": "3_45.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 2400,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 4648
+    },
+    {
+      "file": "3_46.bin",
+      "size": 1720,
+      "out": "3_46.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1680,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 3240
+    },
+    {
+      "file": "3_47.bin",
+      "size": 1128,
+      "out": "3_47.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_48.bin",
+      "size": 744,
+      "out": "3_48.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 512,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 1128
+    },
+    {
+      "file": "3_49.bin",
+      "size": 488,
+      "out": "3_49.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 288,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 680
+    },
+    {
+      "file": "3_5.bin",
+      "size": 3752,
+      "out": "3_5.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 48,
+        "height": 96,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 2304,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 5672
+    },
+    {
+      "file": "3_50.bin",
+      "size": 424,
+      "out": "3_50.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 240,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 584
+    },
+    {
+      "file": "3_51.bin",
+      "size": 296,
+      "out": "3_51.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 128,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 360
+    },
+    {
+      "file": "3_52.bin",
+      "size": 2216,
+      "out": "3_52.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 1024,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 3112
+    },
+    {
+      "file": "3_53.bin",
+      "size": 1736,
+      "out": "3_53.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 576,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 2216
+    },
+    {
+      "file": "3_54.bin",
+      "size": 1544,
+      "out": "3_54.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 400,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1864
+    },
+    {
+      "file": "3_55.bin",
+      "size": 1384,
+      "out": "3_55.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_56.bin",
+      "size": 4264,
+      "out": "3_56.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 4224,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 8232
+    },
+    {
+      "file": "3_57.bin",
+      "size": 2440,
+      "out": "3_57.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 2400,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 4648
+    },
+    {
+      "file": "3_58.bin",
+      "size": 1720,
+      "out": "3_58.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1680,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 3240
+    },
+    {
+      "file": "3_59.bin",
+      "size": 1128,
+      "out": "3_59.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_6.bin",
+      "size": 2216,
+      "out": "3_6.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 1024,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 3112
+    },
+    {
+      "file": "3_60.bin",
+      "size": 744,
+      "out": "3_60.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 512,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 1128
+    },
+    {
+      "file": "3_61.bin",
+      "size": 488,
+      "out": "3_61.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 288,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 680
+    },
+    {
+      "file": "3_62.bin",
+      "size": 424,
+      "out": "3_62.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 240,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 584
+    },
+    {
+      "file": "3_63.bin",
+      "size": 296,
+      "out": "3_63.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 128,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 360
+    },
+    {
+      "file": "3_64.bin",
+      "size": 2216,
+      "out": "3_64.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 1024,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 3112
+    },
+    {
+      "file": "3_65.bin",
+      "size": 1736,
+      "out": "3_65.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 576,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 2216
+    },
+    {
+      "file": "3_66.bin",
+      "size": 1544,
+      "out": "3_66.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 400,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1864
+    },
+    {
+      "file": "3_67.bin",
+      "size": 1384,
+      "out": "3_67.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_68.bin",
+      "size": 4264,
+      "out": "3_68.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 4224,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 8232
+    },
+    {
+      "file": "3_69.bin",
+      "size": 2440,
+      "out": "3_69.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 2400,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 4648
+    },
+    {
+      "file": "3_7.bin",
+      "size": 1736,
+      "out": "3_7.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 576,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 2216
+    },
+    {
+      "file": "3_70.bin",
+      "size": 1720,
+      "out": "3_70.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1680,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 3240
+    },
+    {
+      "file": "3_71.bin",
+      "size": 1128,
+      "out": "3_71.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_72.bin",
+      "size": 744,
+      "out": "3_72.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 512,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 1128
+    },
+    {
+      "file": "3_73.bin",
+      "size": 488,
+      "out": "3_73.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 288,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 680
+    },
+    {
+      "file": "3_74.bin",
+      "size": 424,
+      "out": "3_74.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 240,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 584
+    },
+    {
+      "file": "3_75.bin",
+      "size": 296,
+      "out": "3_75.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 128,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 360
+    },
+    {
+      "file": "3_76.bin",
+      "size": 2216,
+      "out": "3_76.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 1024,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 3112
+    },
+    {
+      "file": "3_77.bin",
+      "size": 1736,
+      "out": "3_77.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 576,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 2216
+    },
+    {
+      "file": "3_78.bin",
+      "size": 1544,
+      "out": "3_78.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 400,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1864
+    },
+    {
+      "file": "3_79.bin",
+      "size": 1384,
+      "out": "3_79.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_8.bin",
+      "size": 1384,
+      "out": "3_8.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_80.bin",
+      "size": 4264,
+      "out": "3_80.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 4224,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 8232
+    },
+    {
+      "file": "3_81.bin",
+      "size": 2440,
+      "out": "3_81.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 2400,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 4648
+    },
+    {
+      "file": "3_82.bin",
+      "size": 1720,
+      "out": "3_82.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1680,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 3240
+    },
+    {
+      "file": "3_83.bin",
+      "size": 1128,
+      "out": "3_83.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_84.bin",
+      "size": 744,
+      "out": "3_84.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 512,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 1128
+    },
+    {
+      "file": "3_85.bin",
+      "size": 488,
+      "out": "3_85.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 288,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 680
+    },
+    {
+      "file": "3_86.bin",
+      "size": 424,
+      "out": "3_86.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 240,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 584
+    },
+    {
+      "file": "3_87.bin",
+      "size": 296,
+      "out": "3_87.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 128,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 360
+    },
+    {
+      "file": "3_88.bin",
+      "size": 2216,
+      "out": "3_88.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 1024,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 3112
+    },
+    {
+      "file": "3_89.bin",
+      "size": 1736,
+      "out": "3_89.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 576,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 2216
+    },
+    {
+      "file": "3_90.bin",
+      "size": 1544,
+      "out": "3_90.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 400,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1864
+    },
+    {
+      "file": "3_91.bin",
+      "size": 1384,
+      "out": "3_91.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 8,
+        "compression": 0,
+        "size_image": 256,
+        "clr_used": 256,
+        "clr_important": 256
+      },
+      "expected_standard_bmp_size": 1576
+    },
+    {
+      "file": "3_92.bin",
+      "size": 4264,
+      "out": "3_92.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 4224,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 8232
+    },
+    {
+      "file": "3_93.bin",
+      "size": 2440,
+      "out": "3_93.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 2400,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 4648
+    },
+    {
+      "file": "3_94.bin",
+      "size": 1720,
+      "out": "3_94.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1680,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 3240
+    },
+    {
+      "file": "3_95.bin",
+      "size": 1128,
+      "out": "3_95.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 32,
+        "compression": 0,
+        "size_image": 1088,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 2088
+    },
+    {
+      "file": "3_96.bin",
+      "size": 744,
+      "out": "3_96.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 32,
+        "height": 64,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 512,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 1128
+    },
+    {
+      "file": "3_97.bin",
+      "size": 488,
+      "out": "3_97.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 24,
+        "height": 48,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 288,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 680
+    },
+    {
+      "file": "3_98.bin",
+      "size": 424,
+      "out": "3_98.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 20,
+        "height": 40,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 240,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 584
+    },
+    {
+      "file": "3_99.bin",
+      "size": 296,
+      "out": "3_99.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "28000000",
+      "dib": {
+        "bi_size": 40,
+        "width": 16,
+        "height": 32,
+        "planes": 1,
+        "bitcount": 4,
+        "compression": 0,
+        "size_image": 128,
+        "clr_used": 0,
+        "clr_important": 0
+      },
+      "expected_standard_bmp_size": 360
+    },
+    {
+      "file": "None_1.bin",
+      "size": 240,
+      "out": "None_1.png",
+      "status": "skipped",
+      "reason": "format_unrecognized_or_not_image",
+      "magic": "cdfecdfe"
+    }
+  ]
+}
