@@ -36,7 +36,9 @@ class MediaBrowserActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        mediaSource = LocalMediaSource(contentResolver, resources)
+        val smbSpec = SmbConfigStore.from(this).toSpec()
+        mediaSource = if (smbSpec != null) SmbMediaSource(smbSpec)
+        else LocalMediaSource(contentResolver, resources)
         setContentView(buildUi())
         refresh()
     }
