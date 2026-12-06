@@ -293,14 +293,14 @@ class SettingsActivity : Activity() {
     /** Форматировать масштаб с одной десятичной (в ресурсе подставляется как строка). */
     private fun fmt(scale: Float): String = String.format(Locale.ROOT, "%.1f", scale)
 
-    /** Подписи вариантов акцент-цвета (первый — "по теме", signifiant null = дефолт темы). */
+    /** Подписи вариантов акцент-цвета (первый — "по теме", null = дефолт темы). */
     private fun buildAccentChoices(): List<Pair<String, Int?>> =
         listOf(
             getString(R.string.settings_accent_theme) to null,
-            getString(R.string.settings_accent_blue) to 0xFF2A5298,
-            getString(R.string.settings_accent_green) to 0xFF2E7D32,
-            getString(R.string.settings_accent_orange) to 0xFFE65100,
-            getString(R.string.settings_accent_purple) to 0xFF7B1FA2,
-            getString(R.string.settings_accent_red) to 0xFFC62828,
+            getString(R.string.settings_accent_blue) to 0xFF2A5298.toInt(),
+            getString(R.string.settings_accent_green) to 0xFF2E7D32.toInt(),
+            getString(R.string.settings_accent_orange) to 0xFFE65100.toInt(),
+            getString(R.string.settings_accent_purple) to 0xFF7B1FA2.toInt(),
+            getString(R.string.settings_accent_red) to 0xFFC62828.toInt(),
         )
 }
