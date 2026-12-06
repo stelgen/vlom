@@ -176,7 +176,7 @@ class HomeView(
         val focusCurrent = focusFrom + (focusTo - focusFrom) * ease
         if (t < 1f) postInvalidateOnAnimation()
 
-        val placements = HomeLayout.stripe(visible.size, focusCurrent)
+        val placements = HomeLayout.stripe(visible.size, focusCurrent, ThemeManager.tileScale(context))
 
         canvas.translate(dx, dy)
         canvas.scale(factor, factor)

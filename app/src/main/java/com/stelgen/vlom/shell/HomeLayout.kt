@@ -37,16 +37,18 @@ object HomeLayout {
     /**
      * Раскладка видимых тайтлов вокруг фокусного (int = дискретный вариант).
      */
-    fun stripe(count: Int, focusedIndex: Int): List<Placement> =
-        stripe(count, focusedIndex.toFloat())
+    fun stripe(count: Int, focusedIndex: Int, tileScale: Float = 1.0f): List<Placement> =
+        stripe(count, focusedIndex.toFloat(), tileScale)
 
     /**
      * Раскладка с ПЛАВНЫМ фокусом (S4.2, U4): fractional focus даёт непрерывное
      * скольжение полосы при смене тайтла (анимация 180мс в HomeView).
      * Центры ячеек идут с постоянным шагом; масштаб — интерполяция
      * FOCUS_SCALE (|rel|=0) -> NEIGHBOUR_SCALE (|rel|=1) -> *0.95 дальше.
+     * tileScale (0.9/1.0/1.1) умножает итоговый масштаб каждой ячейки
+     * (масштаб тайлов из настроек, S2.4/TASK-03).
      */
-    fun stripe(count: Int, focused: Float): List<Placement> {
+    fun stripe(count: Int, focused: Float, tileScale: Float = 1.0f): List<Placement> {
         require(count >= 0) { "count must be non-negative" }
         val fi = focused.coerceIn(0f, (count - 1).coerceAtLeast(0).toFloat())
 
@@ -55,10 +57,11 @@ object HomeLayout {
 
         return (0 until count).map { i ->
             val rel = abs(i - fi)
-            val scale = when {
+            val baseScale = when {
                 rel <= 1f -> FOCUS_SCALE + (NEIGHBOUR_SCALE - FOCUS_SCALE) * rel
                 else -> NEIGHBOUR_SCALE * 0.95f
             }
+            val scale = baseScale * tileScale
             val w = TILE_W * scale
             val h = TILE_H * scale
             val cellCenter = shift + TILE_W / 2f + i * pitch

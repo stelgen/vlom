@@ -7,6 +7,16 @@
     <string name="settings_done">Готово</string>
     <string name="settings_theme">Тема: %1$s (нажмите для смены)</string>
 
+    <!-- S2.4/TASK-03: пользовательский акцент и масштаб тайлов -->
+    <string name="settings_accent">Акцентный цвет: %1$s</string>
+    <string name="settings_accent_theme">По теме</string>
+    <string name="settings_accent_blue">Синий</string>
+    <string name="settings_accent_green">Зелёный</string>
+    <string name="settings_accent_orange">Оранжевый</string>
+    <string name="settings_accent_purple">Пурпурный</string>
+    <string name="settings_accent_red">Красный</string>
+    <string name="settings_tile_scale">Масштаб тайлов: %1$s</string>
+
     <!-- S2.4: бэкап/восстановление настроек -->
     <string name="settings_export">Экспорт настроек</string>
     <string name="settings_import">Импорт настроек</string>

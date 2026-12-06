@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import java.util.Locale
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -37,6 +38,12 @@ class SettingsActivity : Activity() {
     private lateinit var adapter: TileAdapter
     private var pendingExportJson: String? = null
 
+    // S2.4/TASK-03: пользовательский акцент и масштаб тайлов
+    private lateinit var accentChoices: List<Pair<String, Int?>>
+    private var accentIndex = 0
+    private val tileScales = listOf(0.9f, 1.0f, 1.1f)
+    private var tileScaleIndex = 1
+
     companion object {
         private const val REQ_EXPORT = 1001
         private const val REQ_IMPORT = 1002
@@ -48,6 +55,13 @@ class SettingsActivity : Activity() {
         store = SharedPreferencesTileStore(this)
         val apps = AppRepository(this).launchableApps()
         settings = TileRepository.load(store, apps.map { it.packageName }.toSet())
+
+        // S2.4/TASK-03: загрузить сохранённые акцент и масштаб (живут после рестарта)
+        accentChoices = buildAccentChoices()
+        accentIndex = accentChoices.indexOfFirst { it.second == ThemeManager.accentColor(this) }
+            .takeIf { it >= 0 } ?: 0
+        tileScaleIndex = tileScales.indexOf(ThemeManager.tileScale(this))
+            .takeIf { it >= 0 } ?: 1
 
         val themeBg = ThemeManager.palette(this).backgroundBottom
 
@@ -86,6 +100,32 @@ class SettingsActivity : Activity() {
             }
         }
         root.addView(themeBtn)
+
+        // S2.4/TASK-03: пользовательский акцентный цвет
+        val accentBtn = Button(this).apply {
+            text = getString(R.string.settings_accent, accentChoices[accentIndex].first)
+            textSize = 20f
+            setOnClickListener {
+                accentIndex = (accentIndex + 1) % accentChoices.size
+                val (label, color) = accentChoices[accentIndex]
+                text = getString(R.string.settings_accent, label)
+                ThemeManager.setAccentColor(this@SettingsActivity, color)
+            }
+        }
+        root.addView(accentBtn)
+
+        // S2.4/TASK-03: масштаб тайлов
+        val scaleBtn = Button(this).apply {
+            text = getString(R.string.settings_tile_scale, fmt(tileScales[tileScaleIndex]))
+            textSize = 20f
+            setOnClickListener {
+                tileScaleIndex = (tileScaleIndex + 1) % tileScales.size
+                val scale = tileScales[tileScaleIndex]
+                text = getString(R.string.settings_tile_scale, fmt(scale))
+                ThemeManager.setTileScale(this@SettingsActivity, scale)
+            }
+        }
+        root.addView(scaleBtn)
 
         // S2.4: бэкап/восстановление настроек
         val exportBtn = Button(this).apply {
@@ -249,4 +289,18 @@ class SettingsActivity : Activity() {
         getSharedPreferences("vlom_weather", MODE_PRIVATE).getString("city", null)
 
     private fun toast(resId: Int) = Toast.makeText(this, getString(resId), Toast.LENGTH_SHORT).show()
+
+    /** Форматировать масштаб с одной десятичной (в ресурсе подставляется как строка). */
+    private fun fmt(scale: Float): String = String.format(Locale.ROOT, "%.1f", scale)
+
+    /** Подписи вариантов акцент-цвета (первый — "по теме", signifiant null = дефолт темы). */
+    private fun buildAccentChoices(): List<Pair<String, Int?>> =
+        listOf(
+            getString(R.string.settings_accent_theme) to null,
+            getString(R.string.settings_accent_blue) to 0xFF2A5298,
+            getString(R.string.settings_accent_green) to 0xFF2E7D32,
+            getString(R.string.settings_accent_orange) to 0xFFE65100,
+            getString(R.string.settings_accent_purple) to 0xFF7B1FA2,
+            getString(R.string.settings_accent_red) to 0xFFC62828,
+        )
 }
