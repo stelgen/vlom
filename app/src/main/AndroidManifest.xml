@@ -83,5 +83,19 @@
             android:exported="false"
             android:screenOrientation="landscape"
             android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <service
+            android:name=".dream.VistaDreamService"
+            android:exported="false"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".dream.DreamSettingsActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
     </application>
 </manifest>

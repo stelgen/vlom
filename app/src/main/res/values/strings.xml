@@ -55,4 +55,13 @@
 
     <string name="btn_ok">OK</string>
     <string name="btn_cancel">Отмена</string>
+
+    <!-- TASK-04: скринсейвер MCE -->
+    <string name="dream_title">Скринсейвер</string>
+    <string name="dream_enabled">Включить скринсейвер</string>
+    <string name="dream_slide_interval">Интервал смены фото</string>
+    <string name="dream_interval_5">5 секунд</string>
+    <string name="dream_interval_10">10 секунд</string>
+    <string name="dream_interval_15">15 секунд</string>
+    <string name="dream_no_photos">Нет фото для скринсейвера</string>
 </resources>
