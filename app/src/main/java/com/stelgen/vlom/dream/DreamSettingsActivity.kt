@@ -36,7 +36,9 @@ class DreamSettingsActivity : Activity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(ThemeManager.palette(this).backgroundBottom)
+            setBackgroundColor(
+                ThemeManager.palette(this@DreamSettingsActivity).backgroundBottom,
+            )
             setPadding(px(48), px(36), px(48), px(36))
         }
 
@@ -79,7 +81,7 @@ class DreamSettingsActivity : Activity() {
         intervalBtn.setOnClickListener {
             intervalIndex = (intervalIndex + 1) % slideOptions.size
             val (ms, resId) = slideOptions[intervalIndex]
-            text = getString(resId)
+            intervalBtn.text = getString(resId)
             prefs.edit().putLong("dream_slide_ms", ms).apply()
         }
         root.addView(intervalBtn)

@@ -167,7 +167,7 @@ class VistaDreamService : DreamService() {
                 handler.postDelayed(this, 200) // ~5 fps для плавности кроссфейда
             }
         }
-        handler.postDelayed(slideTask, 200)
+        handler.postDelayed(slideTask ?: return, 200)
     }
 
     private fun stopLoop() {
