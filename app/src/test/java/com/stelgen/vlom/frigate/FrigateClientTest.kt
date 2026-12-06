@@ -8,7 +8,7 @@ import org.junit.Test
  */
 class FrigateClientTest {
 
-    private const val BASE = "http://192.168.1.10:5000"
+    private val BASE = "http://192.168.1.10:5000"
 
     @Test
     fun `stats path`() {

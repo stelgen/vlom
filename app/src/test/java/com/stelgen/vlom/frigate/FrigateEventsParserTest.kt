@@ -22,7 +22,7 @@ class FrigateEventsParserTest {
         assertEquals("front", events[0].camera)
         assertEquals("person", events[0].label)
         assertEquals(1700000000L, events[0].startTime)
-        assertEquals(0.95, events[0].score ?: -1, 0.001)
+        assertEquals(0.95f, events[0].score ?: -1f, 0.001f)
 
         assertEquals("e2", events[1].id)
         assertEquals("motion", events[1].label)
