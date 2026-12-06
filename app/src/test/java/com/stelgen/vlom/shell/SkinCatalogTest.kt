@@ -15,7 +15,7 @@ class SkinCatalogTest {
     private val pictures = HomeTile(BuiltInTiles.PICTURES, "Картинки", builtIn = true)
 
     @Test
-    fun `skin selection by theme: black override wins over blue builtin`() {
+    fun `skin selection by theme black override wins over blue builtin`() {
         SkinCatalog.registerThemeSkins(
             "theme.black.test",
             mapOf(
