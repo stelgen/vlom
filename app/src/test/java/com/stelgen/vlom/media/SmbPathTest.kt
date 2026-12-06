@@ -79,7 +79,7 @@ class SmbPathTest {
 
     @Test
     fun `build default port omitted`() {
-        val p = SmbPathSpec(host = "nas", share = "media")
+        val p = SmbPathSpec(host = "nas", port = 445, share = "media", path = "")
         assertEquals("smb://nas/media", SmbPath.build(p))
     }
 
