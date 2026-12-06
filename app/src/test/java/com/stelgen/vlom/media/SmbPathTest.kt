@@ -66,20 +66,20 @@ class SmbPathTest {
 
     @Test
     fun `parse throws on non smb URL`() {
-        assertThrows<IllegalArgumentException> { SmbPath.parse("http://server/share") }
-        assertThrows<IllegalArgumentException> { SmbPath.parse("ftp://server/share") }
+        assertThrows(IllegalArgumentException::class.java) { SmbPath.parse("http://server/share") }
+        assertThrows(IllegalArgumentException::class.java) { SmbPath.parse("ftp://server/share") }
     }
 
     @Test
     fun `build round trip`() {
-        val p = SmbPath(user = "u", password = "p", host = "nas", port = 139,
+        val p = SmbPathSpec(user = "u", password = "p", host = "nas", port = 139,
             share = "media", path = "films/2024")
         assertEquals("smb://u:p@nas:139/media/films/2024", SmbPath.build(p))
     }
 
     @Test
     fun `build default port omitted`() {
-        val p = SmbPath(host = "nas", share = "media")
+        val p = SmbPathSpec(host = "nas", share = "media")
         assertEquals("smb://nas/media", SmbPath.build(p))
     }
 
