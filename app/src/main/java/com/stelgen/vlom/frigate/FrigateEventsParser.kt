@@ -28,7 +28,7 @@ object FrigateEventsParser {
         return FrigateEvent(
             id = obj.optString("id", ""),
             camera = obj.optString("camera", ""),
-            label = obj.optString("label", null).takeIf { it.isNotEmpty() },
+            label = obj.optString("label", "").takeIf { it.isNotEmpty() },
             startTime = optLong(obj, "start_time"),
             score = obj.optDouble("score").takeIf { it.isFinite() && it >= 0.0 },
         )

@@ -14,10 +14,12 @@ object FrigateClient {
 
     private const val TIMEOUT_MS = 8000
 
-    fun statsPath(baseUrl: String) = "$baseUrl/api/stats"
-    fun snapshotPath(baseUrl: String, camera: String) = "$baseUrl/api/$camera/latest.jpg"
-    fun eventsPath(baseUrl: String, limit: Int) = "$baseUrl/api/events?limit=$limit"
-    fun hlsPath(baseUrl: String, camera: String) = "$baseUrl/api/$camera/hls/playlist.m3u8"
+    private fun base(baseUrl: String) = baseUrl.trimEnd('/')
+
+    fun statsPath(baseUrl: String) = "${base(baseUrl)}/api/stats"
+    fun snapshotPath(baseUrl: String, camera: String) = "${base(baseUrl)}/api/$camera/latest.jpg"
+    fun eventsPath(baseUrl: String, limit: Int) = "${base(baseUrl)}/api/events?limit=$limit"
+    fun hlsPath(baseUrl: String, camera: String) = "${base(baseUrl)}/api/$camera/hls/playlist.m3u8"
 
     /** GET строку (JSON). Бросает IOException при ошибке сети или кода вне 200..299. */
     fun getString(url: String): String {

@@ -15,8 +15,8 @@ object FrigateStatsParser {
         val names = camerasObj.names()
         val cameras = mutableListOf<FrigateCamera>()
         if (names != null) {
-            for (i in 0 until names.length()) {
-                val name = names.getString(i)
+            val sorted = (0 until names.length()).map { names.getString(it) }.sorted()
+            for (name in sorted) {
                 val cam = camerasObj.getJSONObject(name)
                 val latestEvent = cam.optJSONObject("latest_event")?.let {
                     parseEvent(it, name)
