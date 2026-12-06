@@ -22,7 +22,7 @@ class FrigateStatsParserTest {
         val stats = FrigateStatsParser.parse(json, "http://192.168.1.10:5000")
 
         assertEquals(2, stats.cameras.size)
-        val front = stats.cameras[0]
+        val front = stats.cameras.first { it.name == "front" }
         assertEquals("front", front.name)
         assertEquals(15.5, front.fps, 0.001)
         assertNotNull(front.latestEvent)
@@ -30,7 +30,7 @@ class FrigateStatsParserTest {
         assertEquals("person", front.latestEvent?.label)
         assertEquals("http://192.168.1.10:5000/api/front/latest.jpg", front.snapshotUrl)
 
-        val back = stats.cameras[1]
+        val back = stats.cameras.first { it.name == "back" }
         assertEquals("back", back.name)
         assertEquals(10.0, back.fps, 0.001)
         assertNull(back.latestEvent)
