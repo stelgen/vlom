@@ -97,6 +97,12 @@
             android:exported="false"
             android:screenOrientation="landscape" />
 
+        <!-- TASK-06: медиабраузер (MCE стиль, MediaStore заглушка) -->
+        <activity
+            android:name=".media.MediaBrowserActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
         <activity
             android:name=".ui.WebActivity"
             android:exported="false"

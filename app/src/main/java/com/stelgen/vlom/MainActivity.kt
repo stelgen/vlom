@@ -13,6 +13,7 @@ import com.stelgen.vlom.shell.SharedPreferencesTileStore
 import com.stelgen.vlom.shell.TileRepository
 import com.stelgen.vlom.shell.TileSettings
 import com.stelgen.vlom.frigate.FrigateTileActivity
+import com.stelgen.vlom.media.MediaBrowserActivity
 import com.stelgen.vlom.ui.HomeView
 import com.stelgen.vlom.ui.RecoveryActivity
 import com.stelgen.vlom.ui.SettingsActivity
@@ -83,6 +84,10 @@ class MainActivity : Activity() {
                         startActivity(Intent(this, FrigateTileActivity::class.java))
                     BuiltInTiles.WEATHER ->
                         startActivity(Intent(this, WeatherActivity::class.java))
+                    BuiltInTiles.MUSIC,
+                    BuiltInTiles.VIDEO,
+                    BuiltInTiles.PICTURES ->
+                        startActivity(Intent(this, MediaBrowserActivity::class.java))
                     // Музыка/Картинки/Видео — внутренние экраны (медиабраузер, backlog v2)
                     else -> android.util.Log.i("MainActivity", "builtin tile: ${tile.id}")
                 }

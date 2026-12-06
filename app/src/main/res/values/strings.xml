@@ -64,6 +64,17 @@
     <string name="frigate_live_error">Ошибка кадра: %1$s</string>
     <string name="frigate_open_hls">Открыть поток (HLS)</string>
 
+    <!-- TASK-06: медиабраузер (MediaStore заглушка) -->
+    <string name="media_category_music">Музыка</string>
+    <string name="media_category_video">Видео</string>
+    <string name="media_category_pictures">Картинки</string>
+    <string name="media_browser_title">Медиабиблиотека</string>
+    <string name="media_hint_categories">Д-pad — выбрать категорию, Enter — открыть</string>
+    <string name="media_hint_files">Д-pad — выбрать файл, Enter — воспроизвести (скоро)</string>
+    <string name="media_no_items">Элементов не найдено</string>
+    <string name="media_error_load">Ошибка загрузки: %1$s</string>
+    <string name="media_player_soon">Воспроизведение файла %1$s — скоро</string>
+
     <string name="add_site">+ Добавить сайт</string>
     <string name="add_site_title">Адрес сайта</string>
     <string name="site_url_hint">https://example.com</string>
