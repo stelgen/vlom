@@ -47,17 +47,19 @@ object SettingsBackup {
      * Возвращает null при любой ошибке (битый JSON, неизвестная схема, отсутствие/битость полей),
      * никогда не бросает исключение.
      */
-    fun decode(json: String): BackupData? = try {
-        val root = JSONObject(json)
-        if (root.optInt("v", -1) != SCHEMA_VERSION) return null
-        if (root.optString("kind", "") != KIND) return null
-        val tilesObj = root.optJSONObject("tiles") ?: return null
-        val tiles = parseTiles(tilesObj)
-        val themeId = root.optString("theme", ThemeManager.Theme.BLUE.id)
-        val city = root.optString("city", null)
-        BackupData(tiles, themeId, city)
-    } catch (e: Exception) {
-        null
+    fun decode(json: String): BackupData? {
+        return try {
+            val root = JSONObject(json)
+            if (root.optInt("v", -1) != SCHEMA_VERSION) return null
+            if (root.optString("kind", "") != KIND) return null
+            val tilesObj = root.optJSONObject("tiles") ?: return null
+            val tiles = parseTiles(tilesObj)
+            val themeId = root.optString("theme", ThemeManager.Theme.BLUE.id)
+            val city = root.optString("city", null)
+            BackupData(tiles, themeId, city)
+        } catch (e: Exception) {
+            null
+        }
     }
 
     /**
