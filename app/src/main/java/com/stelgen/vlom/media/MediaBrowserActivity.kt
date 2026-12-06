@@ -1,6 +1,7 @@
 package com.stelgen.vlom.media
 
 import android.app.Activity
+import android.content.Intent
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.os.Bundle
@@ -125,10 +126,10 @@ class MediaBrowserActivity : Activity() {
                 refresh()
             }
             MediaType.FILE -> {
-                val intent = Intent(ctx, VideoActivity::class.java).apply {
+                val intent = Intent(this, VideoActivity::class.java).apply {
                     putExtra(VideoActivity.EXTRA_URL, entry.path)
                 }
-                ctx.startActivity(intent)
+                startActivity(intent)
             }
         }
     }
