@@ -115,7 +115,7 @@ class FrigateTileActivity : Activity() {
                 handler.postDelayed(this, 5000)
             }
         }
-        handler.postDelayed(refreshTask, 5000)
+        handler.postDelayed(refreshTask ?: return, 5000)
     }
 
     private fun stopRefresh() {
@@ -155,7 +155,7 @@ class FrigateTileActivity : Activity() {
     private fun px(dp: Float): Int = (dp * resources.displayMetrics.density).toInt()
 
     /** Сетка карточек камер: отрисовка, фокус D-pad, миниатюры снапшотов. */
-    private class FrigateGridView(context: Context, baseUrl: String) : View(context) {
+    private class FrigateGridView(context: Context, private val baseUrl: String) : View(context) {
 
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = 22f
@@ -267,10 +267,10 @@ class FrigateTileActivity : Activity() {
 
         override fun onDraw(canvas: Canvas) {
             canvas.drawColor(ThemeManager.palette(context).backgroundBottom)
-            if (errorMessage != null) {
+            errorMessage?.let { msg ->
                 paint.color = 0xFFFF5555.toInt()
                 paint.textSize = 20f
-                canvas.drawText(errorMessage, 24f, 60f, paint)
+                canvas.drawText(msg, 24f, 60f, paint)
                 return
             }
             if (loading) {

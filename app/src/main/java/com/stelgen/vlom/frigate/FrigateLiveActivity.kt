@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -91,7 +92,7 @@ class FrigateLiveActivity : Activity() {
                 handler.postDelayed(this, 3000)
             }
         }
-        handler.postDelayed(refreshTask, 3000)
+        handler.postDelayed(refreshTask ?: return, 3000)
         refreshSnapshot()
     }
 
