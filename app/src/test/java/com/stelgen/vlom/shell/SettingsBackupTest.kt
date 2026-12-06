@@ -88,19 +88,20 @@ class SettingsBackupTest {
 
     @Test
     fun `decode tile missing mandatory id returns null`() {
-        val tiles = JSONObject().apply {
-            put("v", 1)
-            put("tiles", org.json.JSONArray().apply {
-                put(JSONObject().apply {
-                    put("label", "NoId")
-                    put("builtIn", false)
-                })
+        val tilesArray = org.json.JSONArray().apply {
+            put(JSONObject().apply {
+                put("label", "NoId")
+                put("builtIn", false)
             })
+        }
+        val tilesObj = JSONObject().apply {
+            put("v", 1)
+            put("tiles", tilesArray)
         }
         val json = JSONObject().apply {
             put("v", 1)
             put("kind", "vlom.settings.backup")
-            put("tiles", tiles.getJSONObject("tiles"))
+            put("tiles", tilesObj)
             put("theme", "blue")
         }.toString()
         assertNull(SettingsBackup.decode(json))
