@@ -9,6 +9,7 @@ import com.stelgen.vlom.shell.AppRepository
 import com.stelgen.vlom.shell.BuiltInTiles
 import com.stelgen.vlom.shell.CrashGuard
 import com.stelgen.vlom.shell.CrashGuardInstaller
+import com.stelgen.vlom.shell.DefaultUserTiles
 import com.stelgen.vlom.shell.SharedPreferencesTileStore
 import com.stelgen.vlom.shell.TileRepository
 import com.stelgen.vlom.shell.TileSettings
@@ -69,13 +70,13 @@ class MainActivity : Activity() {
         val store = SharedPreferencesTileStore(this)
         val settings = TileRepository.load(store, repo.launchableApps().map { it.packageName }.toSet())
         // DefaultUserTiles: резолв пакета (по кандидату или лейблу), нереsolved -> hidden
-        val match = DefaultUserTiles.match(repo.installedLabelPkgPairs())
+        val resolved = DefaultUserTiles.match(repo.installedLabelPkgPairs())
         return settings.copy(
             tiles = settings.tiles.map { t ->
-                if (t.id in match) {
-                    val pkg = match[t.id]
+                if (t.id in resolved) {
+                    val pkg = resolved[t.id]
                     if (pkg == null) t.copy(hidden = true)
-                    else t.copy(packageName = pkg, hidden = t.hidden && pkg == null)
+                    else t.copy(packageName = pkg)
                 } else t
             },
         )
