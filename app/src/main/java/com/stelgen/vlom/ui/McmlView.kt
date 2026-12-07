@@ -39,8 +39,19 @@ class McmlView(
     }
 
     private fun load() {
+        // R-3: страница темы отсутствует в DLL (449 из 680 type23 есть только в
+        // ehres.blue.dll) — Vista фолбэкат из blue; повторяем это поведение.
+        if (!loadFrom("mcml/$theme/$assetPage")) {
+            if (theme != BLUE_FALLBACK && loadFrom("mcml/$BLUE_FALLBACK/$assetPage")) {
+                Log.i(TAG, "page fallback to blue: asset=$assetPage")
+            }
+        }
+    }
+
+    /** Загрузить страницу по asset-пути; true — успешно. */
+    private fun loadFrom(path: String): Boolean {
         try {
-            context.assets.open("mcml/$theme/$assetPage").use { stream ->
+            context.assets.open(path).use { stream ->
                 val doc = McmlParser.parse(assetPage, stream)
                 root = doc.root?.let { RenderNodeBuilder.build(it) }
                 focusModel = root?.let { FocusModel(it, doc.root?.attr("initialFocus")) }
@@ -49,10 +60,10 @@ class McmlView(
                     "page loaded: asset=$assetPage focusables=${focusModel?.focusables?.size}",
                 )
             }
+            return true
         } catch (e: Exception) {
-            Log.e(TAG, "failed to load $assetPage", e)
-            root = null
-            focusModel = null
+            Log.w(TAG, "page not loaded: $path (${e.javaClass.simpleName})")
+            return false
         }
     }
 
@@ -104,5 +115,7 @@ class McmlView(
 
     companion object {
         private const val TAG = "McmlView"
+        /** Фолбэк-тема: 449 страниц type23 есть только в ehres.blue.dll. */
+        private const val BLUE_FALLBACK = "blue"
     }
 }

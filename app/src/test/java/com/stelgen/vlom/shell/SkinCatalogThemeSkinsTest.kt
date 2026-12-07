@@ -40,4 +40,29 @@ class SkinCatalogThemeSkinsTest {
         assertEquals(listOf("green"), SkinCatalog.quicklinkBinFor("green"))
         assertEquals(listOf("blue"), SkinCatalog.quicklinkBinFor("unknown"))
     }
+
+    @Test
+    fun `black theme full skin coverage for builtin tiles`() {
+        // R-1: после упаковки PN-bin скинов все registered-пути полные (focus+nofocus)
+        for (id in listOf(
+            BuiltInTiles.MUSIC, BuiltInTiles.PICTURES, BuiltInTiles.VIDEO, BuiltInTiles.SETTINGS,
+        )) {
+            val skin = SkinCatalog.forTile(tile(id), "black")
+            assertNotNull("black skin for $id", skin)
+            assertNotNull("black focus for $id", skin!!.focus)
+            assertNotNull("black nofocus for $id", skin.nofocus)
+        }
+    }
+
+    @Test
+    fun `green theme full skin coverage for builtin tiles`() {
+        for (id in listOf(
+            BuiltInTiles.MUSIC, BuiltInTiles.PICTURES, BuiltInTiles.VIDEO, BuiltInTiles.SETTINGS,
+        )) {
+            val skin = SkinCatalog.forTile(tile(id), "green")
+            assertNotNull("green skin for $id", skin)
+            assertNotNull("green focus for $id", skin!!.focus)
+            assertNotNull("green nofocus for $id", skin.nofocus)
+        }
+    }
 }

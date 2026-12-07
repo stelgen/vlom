@@ -1,7 +1,24 @@
 # PARITY AUDIT — VLOM vs Windows Vista Media Center (эта программа)
 
-Дата: 07.12.2026. Метод: байт-сравнение ассетов, разбор корпуса MCML, код-аудит shell.
+Дата: 07.12.2026 (дополнение R-1..R-5: 08.12.2026). Метод: байт-сравнение ассетов, разбор корпуса MCML, код-аудит shell.
 Верифицированный клон: /home/ot/docker/opencode/workspace/vlom (== github.com/stelgen/vlom @008a739).
+
+## 0. ДОПОЛНЕНИЕ 08.12.2026 (R-раунды «полного 1:1»)
+
+- **R-1 QUICKLINK bins ✅ ЗАКРЫТ**: `*.PN.bin` = контейнеры с голым PNG внутри (file(1): "PNG image data");
+  tools/pack_pn_bins.py упаковал 1137×2 = 2274 PNG в assets/images/{black,green} (md5-гейт, cross-check black==green 1137/1137).
+  black/green теперь по 2324 PNG; MUSIC-квиклинки больше не MISS; юнит-тесты на полноту скинов добавлены.
+- **R-2 Звуки ✅ полный корпус**: SDK-корпус = 5 уникальных WAV (все были в APK; 24 файла — дубли).
+  В assets/mcml/blue найдены 7 оригинальных shell-WAV из ehres.dll (INTRO_A, PAGE_TRANSITION, FOCUS_A, SELECT_A,
+  MINISELECT_A, ERROR_A, RECORDINGSTARTED_A; SELECT_A == 10_None, md5 c77664…, одинаков во всех темах).
+  Зарегистрированы как SoundId.ORIG_* (байты 1:1); семантика по именам вероятна, но НЕ верифицирована
+  (ehshell.exe в артефактах отсутствует) — дефолтная карта SoundMap не изменена. Полный корпус оригиналов = 12 WAV.
+- **R-3 MCML black/green ✅**: tools/pack_mcml.py упаковал 680 type23-файлов × 2 темы (470 mcml + txt/xml;
+  md5-гейт; 231 совпадает с blue байт-в-байт, 0 расхождений). В ehres.black/green.dll НЕТ 449 blue-страниц —
+  в Vista они фолбэкат из blue DLL; McmlView получил тот же фолбэк (loadFrom + blue fallback).
+- **R-5 тайминги shell ✅ проверено**: ehshell.exe отсутствует во всех артефактах; в SDK-сэмплах анимации
+  задаются Time-кейфреймами (секунды), констант shell нет. Реконструкция VistaMotion (180/350 easeOutCubic)
+  остаётся единственно честной позицией; пометка в коде есть.
 
 ## 1. АССЕТЫ — проверка байт-в-байт
 

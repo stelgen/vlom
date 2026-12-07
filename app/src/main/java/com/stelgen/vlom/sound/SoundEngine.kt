@@ -20,6 +20,20 @@ enum class SoundId(val asset: String) {
     SELECTED("ControlsJellyButtonAquaSelected.wav"),
     LAUNCH("Launch.wav"),
     GLASS("ViewItemsVideoGlassBreaking.wav"),
+    /**
+     * R-2: полная инвентаризация корпуса — 7 оригинальных shell-WAV из ehres.dll
+     * лежат в assets/mcml/blue/type10_*.WAV.bin (байты 1:1, проверено md5 против
+     * blue-full). Имена ресурсов — оригинальные имена Vista; семантика по именам
+     * вероятна, но НЕ верифицирована (ehshell недоступен), поэтому дефолтная карта
+     * SoundMap не изменена. SELECT_A == 10_None (один и тот же md5 c77664...).
+     */
+    ORIG_INTRO("mcml/blue/type10_INTRO_A.WAV.bin"),
+    ORIG_PAGE_TRANSITION("mcml/blue/type10_PAGE_TRANSITION.WAV.bin"),
+    ORIG_FOCUS("mcml/blue/type10_FOCUS_A.WAV.bin"),
+    ORIG_SELECT("mcml/blue/type10_SELECT_A.WAV.bin"),
+    ORIG_MINISELECT("mcml/blue/type10_MINISELECT_A.WAV.bin"),
+    ORIG_ERROR("mcml/blue/type10_ERROR_A.WAV.bin"),
+    ORIG_RECORDING_STARTED("mcml/blue/type10_RECORDINGSTARTED_A.WAV.bin"),
 }
 
 object SoundMap {
