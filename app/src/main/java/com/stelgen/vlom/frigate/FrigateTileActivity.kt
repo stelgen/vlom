@@ -18,6 +18,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.stelgen.vlom.R
 import com.stelgen.vlom.shell.ThemeManager
+import com.stelgen.vlom.sound.SoundEngine
+import com.stelgen.vlom.sound.SoundMap
 import com.stelgen.vlom.ui.FontLoader
 
 /**
@@ -33,6 +35,7 @@ class FrigateTileActivity : Activity() {
     private lateinit var grid: FrigateGridView
     private val handler = Handler(Looper.getMainLooper())
     private var refreshTask: Runnable? = null
+    private val sounds = SoundEngine(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,10 +47,13 @@ class FrigateTileActivity : Activity() {
             setContentView(gridScreen(url))
             startRefresh()
         }
+        sounds.loadAll()
+        sounds.play(SoundMap.UiEvent.PAGE_ENTER)
     }
 
     override fun onDestroy() {
         stopRefresh()
+        sounds.release()
         super.onDestroy()
     }
 

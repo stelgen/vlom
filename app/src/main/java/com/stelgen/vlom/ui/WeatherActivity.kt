@@ -12,6 +12,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.EditText
 import com.stelgen.vlom.R
+import com.stelgen.vlom.sound.SoundEngine
+import com.stelgen.vlom.sound.SoundMap
 import com.stelgen.vlom.weather.GeoPlace
 import com.stelgen.vlom.weather.WeatherApi
 import com.stelgen.vlom.weather.WeatherSnapshot
@@ -30,11 +32,14 @@ class WeatherActivity : Activity() {
     private lateinit var daily: TextView
 
     private var place: GeoPlace? = null
+    private val sounds = SoundEngine(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs = getSharedPreferences("vlom_weather", MODE_PRIVATE)
         setContentView(buildUi())
+        sounds.loadAll()
+        sounds.play(SoundMap.UiEvent.PAGE_ENTER)
         resolvePlaceAndLoad()
     }
 
@@ -151,6 +156,11 @@ class WeatherActivity : Activity() {
                 resolvePlaceAndLoad()
             }
         }
+    }
+
+    override fun onDestroy() {
+        sounds.release()
+        super.onDestroy()
     }
 
     private fun px(dp: Int): Int = (dp * resources.displayMetrics.density).toInt()

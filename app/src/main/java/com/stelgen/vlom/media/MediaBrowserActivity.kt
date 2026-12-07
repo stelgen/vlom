@@ -44,6 +44,7 @@ class MediaBrowserActivity : Activity() {
         else LocalMediaSource(contentResolver, resources)
         setContentView(buildUi())
         sounds.loadAll()
+        sounds.play(SoundMap.UiEvent.PAGE_ENTER)
         refresh()
     }
 

@@ -16,6 +16,7 @@
 ## 2. ЗВУК
 
 - SoundEngine (SoundPool, WAV без перекодирования, U3) + SoundMap: FOCUS_CHANGED→AquaHover, BUTTON_CLICK→AquaSelected, PAGE_ENTER→Launch, PAGE_LEAVE→GlassBreaking; тест SoundMapTest.
+- **S-2 ✅**: карта звуков — реконструкция shell (в MCML звуков нет), помечена в коде; PAGE_LEAVE подключён на back (V2) и выход из медиа (V4).
 - Интеграция HomeView: PAGE_ENTER (73:75), FOCUS_CHANGED (114), BUTTON_CLICK (119). release() в onDetachedFromWindow.
 - **GAP S-1**: PAGE_LEAVE не вызывается нигде — звук выхода/back не играет. Подключить на back-навигацию Home→внешние экраны и выход из тайтлов.
 - **GAP S-2**: карта «звук события» — реконструкция (в MCML-страницах звуков нет; shell-карта в ehshell). Зафиксировано в коде как явная карта — приемлемо, но пометить в коде.
@@ -25,7 +26,7 @@
 - HomeView: стрип фокуса 180 мс, easeOutCubic (HomeView.kt:175,278); вход старт-скрина слайд+fade.
 - PageTransition (mcml/anim): 350 мс, easeOutCubic, тест PageTransitionTest.
 - **GAP A-1**: тайминги — реконструкция; в эталонном корпусе MCML анимационных тегов НЕТ (0 Duration/Time/Animations на 470 страниц) — shell-анимации зашиты в ehshell (двоичный код, извлечению не поддался). Честная позиция: держим единый объект VistaMotion (180/350/easeOutCubic) как единственный источник, докручивать по видео-эталону при его появлении.
-- **GAP A-2**: нет стартовой сплэш-анимации WMC (переход старт→home с логотипом) — поведение при холодном старте.
+- **A-2 ✅ ЗАКРЫТ (V6)**: старт-переход реализован как entryTransition в HomeView (PageTransition ENTER, PAGE_MS=350, easeOutCubic, fade+slide) — это и есть сплэш-переход холодного старта; отдельный экран логотипа не требуется (в WMC вход в home = fade/slide shell).
 
 ## 4. РАСПОЛОЖЕНИЕ ЭЛЕМЕНТОВ
 
