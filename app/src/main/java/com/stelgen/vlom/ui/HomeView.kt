@@ -53,6 +53,11 @@ class HomeView(
         PageTransition(TransitionType.ENTER, durationMs = VistaMotion.PAGE_MS)
     private var hasEntryLayer = false
     private var entryLayerId = 0
+    // V11: выход с тайла (page-leave перед запуском)
+    private var exitStart = 0L
+    private var exitTile: HomeTile? = null
+    private val exitTransition =
+        PageTransition(TransitionType.LEAVE, durationMs = VistaMotion.PAGE_MS)
     private val theme = ThemeManager.current(context).id
     private val icons = TileIconProvider(context)
     private val skins = SkinBitmaps(context, theme)
@@ -124,6 +129,13 @@ class HomeView(
 
     private fun activate(tile: HomeTile) {
         sounds.play(SoundMap.UiEvent.BUTTON_CLICK)
+        if (exitTile != null) return // выход уже в_progress
+        exitTile = tile
+        exitStart = System.currentTimeMillis()
+        postInvalidateOnAnimation()
+    }
+
+    private fun launchTile(tile: HomeTile) {
         when {
             tile.isWebTile -> {
                 // S3.3: веб-тайтл — встроенный браузер
@@ -139,7 +151,6 @@ class HomeView(
             }
             else -> onTileActivated(tile) // встроенный тайтл: внутренний экран
         }
-        invalidate()
     }
 
     // Анимация полосы: пересборка placements каждый кадр (маленький список,-count<20).
@@ -152,6 +163,38 @@ class HomeView(
         val dx = scale.offsetX(w, factor).toFloat()
         val dy = scale.offsetY(h, factor).toFloat()
 
+        // V11: выход с тайла (page-leave перед запуском)
+        if (exitTile != null) {
+            val el = System.currentTimeMillis() - exitStart
+            val f = exitTransition.frame(el)
+            canvas.save()
+            canvas.translate(f.offset * scale.basisWidth * factor, 0f)
+            val layer = canvas.saveLayerAlpha(0f, 0f, w.toFloat(), h.toFloat(),
+                (f.alpha.coerceIn(0f, 1f) * 255).toInt())
+            drawHomeContent(canvas, w, h, factor, dx, dy, skipEntry = true)
+            canvas.restoreToCount(layer)
+            canvas.restore()
+            if (el >= exitTransition.durationMs) {
+                launchTile(exitTile!!)
+                exitTile = null
+            } else {
+                postInvalidateOnAnimation()
+            }
+            return
+        }
+
+        drawHomeContent(canvas, w, h, factor, dx, dy, skipEntry = false)
+    }
+
+    private fun drawHomeContent(
+        canvas: Canvas,
+        w: Int,
+        h: Int,
+        factor: Float,
+        dx: Float,
+        dy: Float,
+        skipEntry: Boolean,
+    ) {
         // фон темы (S4.3): градиент из палитры
         paint.shader = LinearGradient(
             0f, 0f, 0f, h.toFloat(),
@@ -167,14 +210,16 @@ class HomeView(
 
         canvas.save()
 
-        // S4.2: анимация входа старт-скрина (слайд+fade, easeOutCubic)
-        val entry = entryTransition.frame(System.currentTimeMillis() - entryStart)
-        if (System.currentTimeMillis() - entryStart < entryTransition.durationMs) {
-            canvas.translate(entry.offset * scale.basisWidth * factor, 0f)
-            val layer = canvas.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(),
-                (entry.alpha.coerceIn(0f, 1f) * 255).toInt())
-            hasEntryLayer = true
-            entryLayerId = layer
+        // S4.2: анимация входа старт-скрина (пропускается во время exit-перехода)
+        if (!skipEntry) {
+            val entry = entryTransition.frame(System.currentTimeMillis() - entryStart)
+            if (System.currentTimeMillis() - entryStart < entryTransition.durationMs) {
+                canvas.translate(entry.offset * scale.basisWidth * factor, 0f)
+                val layer = canvas.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(),
+                    (entry.alpha.coerceIn(0f, 1f) * 255).toInt())
+                hasEntryLayer = true
+                entryLayerId = layer
+            }
         }
 
         // S4.2: плавный слайд полосы (180мс, easeOutCubic)
