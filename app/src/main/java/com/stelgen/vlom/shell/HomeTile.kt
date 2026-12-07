@@ -72,9 +72,8 @@ object DefaultUserTiles {
         val labelToPkgs = installed.groupBy { it.first.lowercase() }
             .mapValues { it.value.map { it.second }.toSet() }
         return all.associate { def ->
-            def.packages.firstOrNull { pkg -> pkg in pkgSet }
-                ?: labelToPkgs[def.label.lowercase()]?.firstOrNull()
-                ?: null
+            def.id to (def.packages.firstOrNull { pkg -> pkg in pkgSet }
+                ?: labelToPkgs[def.label.lowercase()]?.firstOrNull())
         }
     }
 }
