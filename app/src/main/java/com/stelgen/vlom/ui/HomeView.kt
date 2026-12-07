@@ -82,6 +82,11 @@ class HomeView(
         super.onDetachedFromWindow()
     }
 
+    /** V2: звук ухода со страницы (Назад). */
+    fun playPageLeave() {
+        sounds.play(SoundMap.UiEvent.PAGE_LEAVE)
+    }
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
         when (keyCode) {
             KeyEvent.KEYCODE_DPAD_LEFT -> if (focusedIndex > 0) {

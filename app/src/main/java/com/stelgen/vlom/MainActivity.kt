@@ -32,6 +32,7 @@ class MainActivity : Activity() {
     private var createdAtMs = 0L
     private var lastSettingsJson: String? = null
     private var healthyMarked = false
+    private var homeView: HomeView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         if (BuildConfig.DEBUG) {
@@ -85,10 +86,9 @@ class MainActivity : Activity() {
     private fun showHome(guard: CrashGuard) {
         val settings = loadSettings()
         lastSettingsJson = TileSettingsCodecJson(settings)
-        setContentView(
-            HomeView(this, settings) { tile ->
-                when (tile.id) {
-                    BuiltInTiles.SETTINGS ->
+        homeView = HomeView(this, settings) { tile ->
+            when (tile.id) {
+                BuiltInTiles.SETTINGS ->
                         startActivityForResult(
                             Intent(this, SettingsActivity::class.java), REQUEST_SETTINGS,
                         )
@@ -104,7 +104,7 @@ class MainActivity : Activity() {
                     else -> android.util.Log.i("MainActivity", "builtin tile: ${tile.id}")
                 }
             }
-        )
+        setContentView(homeView)
         // успешный полноценный запуск: сброс счётчика сбоев + замер старта
         if (!healthyMarked) {
             guard.onHealthyHome()
@@ -114,6 +114,11 @@ class MainActivity : Activity() {
                 "cold start (attach -> home shown): ${SystemClock.uptimeMillis() - createdAtMs} ms",
             )
         }
+    }
+
+    override fun onBackPressed() {
+        homeView?.playPageLeave()
+        super.onBackPressed()
     }
 
     private fun TileSettingsCodecJson(s: TileSettings): String =
