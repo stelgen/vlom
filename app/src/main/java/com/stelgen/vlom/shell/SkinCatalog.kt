@@ -71,9 +71,29 @@ object SkinCatalog {
 
     fun focusIcon(tile: HomeTile): String? = focusIcon(tile, ThemeManager.Theme.BLUE.id)
 
+    /**
+     * V10c: скины тем из DLL (ehres.black.dll / ehres.green.dll).
+     * Пути — theme-relative (SkinBitmaps: images/<theme>/<path>).
+     * Имена совпадают с blue (одинаковая схема ресурсов); байты — родные темы.
+     */
+    private val themeDirs = listOf("blue", "black", "green")
+
+    init {
+        val dllSkins = mapOf(
+            BuiltInTiles.MUSIC to TileSkin("$QL.MUSIC.FOCUS$PNG", "$QL.MUSIC.NOFOCUS$PNG"),
+            BuiltInTiles.PICTURES to TileSkin("$QL.PICTURES.FOCUS$PNG", "$QL.PICTURES.NOFOCUS$PNG"),
+            BuiltInTiles.VIDEO to TileSkin("$QL.VIDEOS.FOCUS$PNG", "$QL.VIDEOS.NOFOCUS$PNG"),
+            BuiltInTiles.SETTINGS to TileSkin("$QL.SETTINGS.FOCUS$PNG", "$QL.SETTINGS.NOFOCUS$PNG"),
+            BuiltInTiles.FRIGATE to TileSkin(null, "type10_NOTIFICATIONS.TOAST.ICON.CAMERA.PNG.png"),
+            BuiltInTiles.WEATHER to TileSkin(null, "$QL.EXTRAS.NOFOCUS$PNG"),
+        )
+        registerThemeSkins("black", dllSkins)
+        registerThemeSkins("green", dllSkins)
+    }
+
     /** Доступные quicklink-bins для темы; отсутствующая тема фолбэкит на "blue". */
     fun quicklinkBinFor(theme: String): List<String> =
-        if (themeSkins.containsKey(theme) || theme == ThemeManager.Theme.BLUE.id)
+        if (theme in themeDirs || themeSkins.containsKey(theme))
             listOf(theme)
         else
             listOf(ThemeManager.Theme.BLUE.id)
