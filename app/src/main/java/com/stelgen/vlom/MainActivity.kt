@@ -65,9 +65,20 @@ class MainActivity : Activity() {
     }
 
     private fun loadSettings(): TileSettings {
+        val repo = AppRepository(this)
         val store = SharedPreferencesTileStore(this)
-        val installed = AppRepository(this).launchableApps().map { it.packageName }.toSet()
-        return TileRepository.load(store, installed)
+        val settings = TileRepository.load(store, repo.launchableApps().map { it.packageName }.toSet())
+        // DefaultUserTiles: резолв пакета (по кандидату или лейблу), нереsolved -> hidden
+        val match = DefaultUserTiles.match(repo.installedLabelPkgPairs())
+        return settings.copy(
+            tiles = settings.tiles.map { t ->
+                if (t.id in match) {
+                    val pkg = match[t.id]
+                    if (pkg == null) t.copy(hidden = true)
+                    else t.copy(packageName = pkg, hidden = t.hidden && pkg == null)
+                } else t
+            },
+        )
     }
 
     private fun showHome(guard: CrashGuard) {

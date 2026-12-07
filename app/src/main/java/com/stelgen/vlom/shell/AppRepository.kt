@@ -42,6 +42,10 @@ class AppRepository(private val context: Context) {
             .toList()
     }
 
+    /** Пары (label, packageName) для резолва DefaultUserTiles (по пакету или по лейблу). */
+    fun installedLabelPkgPairs(): List<Pair<String, String>> =
+        launchableApps().map { it.label to it.packageName }
+
     /** T3: intent запуска конкретного тайтла. */
     fun launchIntent(tile: HomeTile): Intent? {
         val pkg = tile.packageName ?: return null

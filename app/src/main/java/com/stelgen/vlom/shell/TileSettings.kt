@@ -48,8 +48,9 @@ data class TileSettings(
         copy(tiles = tiles.filter { it.id != id || it.builtIn })
 
     /** Убрать тайтлы удалённых пользователем приложений (APK больше нет). */
+    /** builtIn и тайтлы без пакета (user/web) не прибиваются к списку установленных. */
     fun pruneRemovedApps(installed: Set<String>): TileSettings =
-        copy(tiles = tiles.filter { it.builtIn || it.packageName in installed })
+        copy(tiles = tiles.filter { it.builtIn || it.packageName == null || it.packageName in installed })
 
     companion object {
         data class DiscoveredApp(val label: String, val packageName: String, val activity: String?)

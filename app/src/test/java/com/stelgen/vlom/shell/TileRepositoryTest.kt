@@ -50,7 +50,7 @@ class TileRepositoryTest {
         }
         val s = TileRepository.load(store, setOf("com.winktv"))
         assertTrue(s.tiles.any { it.packageName == "com.winktv" })
-        assertEquals(0, store.saves) // ничего не изменилось — записи нет
+        assertEquals(1, store.saves) // одна запись: реставрация дефолтов
     }
 
     @Test

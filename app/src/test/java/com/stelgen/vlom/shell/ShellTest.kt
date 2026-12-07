@@ -77,8 +77,8 @@ class ShellTest {
 
     @Test
     fun `move reorders and builtins survive remove`() {
-        val s = base.move(0, 4)
-        assertEquals("Музыка", s.tiles[4].label)
+        val s = base.move(4, 0)
+        assertEquals("Музыка", s.tiles[0].label)
         val s2 = s.remove(BuiltInTiles.MUSIC) // builtIn: остаётся
         assertTrue(s2.tiles.any { it.id == BuiltInTiles.MUSIC })
         val withApp = s.addApp("yt", "YouTube", "com.google.android.youtube.tv", null)
