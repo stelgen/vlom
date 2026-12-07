@@ -14,6 +14,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.stelgen.vlom.R
 import com.stelgen.vlom.shell.ThemeManager
+import com.stelgen.vlom.sound.SoundEngine
+import com.stelgen.vlom.sound.SoundMap
 import com.stelgen.vlom.ui.FontLoader
 
 /**
@@ -28,6 +30,7 @@ class MediaBrowserActivity : Activity() {
     private var entries: List<MediaEntry> = emptyList()
     private var focusedIndex = 0
     private val handler = Handler(Looper.getMainLooper())
+    private val sounds = SoundEngine(this)
 
     private lateinit var root: LinearLayout
     private lateinit var titleView: TextView
@@ -40,7 +43,13 @@ class MediaBrowserActivity : Activity() {
         mediaSource = if (smbSpec != null) SmbMediaSource(smbSpec)
         else LocalMediaSource(contentResolver, resources)
         setContentView(buildUi())
+        sounds.loadAll()
         refresh()
+    }
+
+    override fun onDestroy() {
+        sounds.release()
+        super.onDestroy()
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
@@ -138,6 +147,7 @@ class MediaBrowserActivity : Activity() {
 
     private fun goBack() {
         if (navStack.isEmpty()) {
+            sounds.play(SoundMap.UiEvent.PAGE_LEAVE)
             finish()
         } else {
             navStack = MediaNavigator.pop(navStack)

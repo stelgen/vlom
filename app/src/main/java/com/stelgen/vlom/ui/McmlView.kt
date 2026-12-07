@@ -56,6 +56,11 @@ class McmlView(
         }
     }
 
+    /** V4: звук ухода со страницы при нажатии Назад. */
+    fun playPageLeave() {
+        sounds.play(SoundMap.UiEvent.PAGE_LEAVE)
+    }
+
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         sounds.play(SoundMap.UiEvent.PAGE_ENTER)
