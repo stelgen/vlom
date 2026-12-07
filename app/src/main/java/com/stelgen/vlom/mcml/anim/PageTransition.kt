@@ -21,7 +21,7 @@ data class PageTransition(
     val distance: Float = 1f, // в долях ширины базиса
 ) {
     companion object {
-        const val DEFAULT_DURATION_MS = 350L
+        const val DEFAULT_DURATION_MS = VistaMotion.PAGE_MS
     }
 
     /** Прогресс [0..1] по elapsed. Вне длительности — 1 (завершено). */

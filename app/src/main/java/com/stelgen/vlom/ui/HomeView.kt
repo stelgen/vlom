@@ -11,6 +11,7 @@ import android.view.KeyEvent
 import android.view.View
 import com.stelgen.vlom.mcml.anim.PageTransition
 import com.stelgen.vlom.mcml.anim.TransitionType
+import com.stelgen.vlom.mcml.anim.VistaMotion
 import com.stelgen.vlom.mcml.render.DesignScale
 import com.stelgen.vlom.shell.AppRepository
 import com.stelgen.vlom.shell.HomeLayout
@@ -48,7 +49,8 @@ class HomeView(
     private var focusTo = 0f
     private var focusAnimStart = 0L
     private var entryStart = 0L
-    private val entryTransition = PageTransition(TransitionType.ENTER, durationMs = 350)
+    private val entryTransition =
+        PageTransition(TransitionType.ENTER, durationMs = VistaMotion.PAGE_MS)
     private var hasEntryLayer = false
     private var entryLayerId = 0
     private val theme = ThemeManager.current(context).id
@@ -280,6 +282,6 @@ class HomeView(
 
     companion object {
         private const val TAG = "HomeView"
-        private const val FOCUS_ANIM_MS = 180L
+        private val FOCUS_ANIM_MS = VistaMotion.STRIPE_MS
     }
 }
