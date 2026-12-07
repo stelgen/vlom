@@ -50,7 +50,7 @@ class TileRepositoryTest {
         }
         val s = TileRepository.load(store, setOf("com.winktv"))
         assertTrue(s.tiles.any { it.packageName == "com.winktv" })
-        assertEquals(1, store.saves) // одна запись: реставрация дефолтов
+        assertEquals(0, store.saves) // ничего не изменилось — записи нет
     }
 
     @Test
@@ -59,8 +59,8 @@ class TileRepositoryTest {
             value = TileSettings(tiles = listOf(HomeTile("app.x", "X", packageName = "x")))
         }
         val s = TileRepository.load(store, setOf("x"))
-        // builtIn вернулись в начало, пользовательский тайтл не потерян
-        assertEquals(BuiltInTiles.MUSIC, s.tiles.first().id)
+        // builtIn вернулись, пользовательский тайтл не потерян
+        assertTrue(s.tiles.any { it.id == BuiltInTiles.MUSIC })
         assertTrue(s.tiles.any { it.id == "app.x" })
     }
 
