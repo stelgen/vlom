@@ -70,4 +70,11 @@ object SkinCatalog {
     fun focusIcon(tile: HomeTile, theme: String): String? = forTile(tile, theme)?.nofocus
 
     fun focusIcon(tile: HomeTile): String? = focusIcon(tile, ThemeManager.Theme.BLUE.id)
+
+    /** Доступные quicklink-bins для темы; отсутствующая тема фолбэкит на "blue". */
+    fun quicklinkBinFor(theme: String): List<String> =
+        if (themeSkins.containsKey(theme) || theme == ThemeManager.Theme.BLUE.id)
+            listOf(theme)
+        else
+            listOf(ThemeManager.Theme.BLUE.id)
 }
