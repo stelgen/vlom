@@ -8,7 +8,9 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.util.Log
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import com.stelgen.vlom.mcml.anim.PageTransition
 import com.stelgen.vlom.mcml.anim.TransitionType
 import com.stelgen.vlom.mcml.anim.VistaMotion
@@ -43,6 +45,11 @@ class HomeView(
 
     private val visible: List<HomeTile> = settings.visible
     private var focusedIndex: Int = 0
+    // S5.x: сенсорный ввод — точка нажатия ACTION_DOWN
+    private var touchDownX = 0f
+    private var touchDownY = 0f
+    // интро-звук проигрывается один раз при первом вхождении в окно
+    private var introPlayed = false
 
     // S4.2 (U4): анимации — плавный слайд полосы + вход старт-скрина
     private var focusFrom = 0f
@@ -79,6 +86,11 @@ class HomeView(
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
+        // V12: интро-звук один раз при первом показе старт-экрана
+        if (!introPlayed) {
+            introPlayed = true
+            sounds.playIntro()
+        }
         sounds.play(SoundMap.UiEvent.PAGE_ENTER)
         entryStart = System.currentTimeMillis()
         postInvalidateOnAnimation()
@@ -112,6 +124,51 @@ class HomeView(
             }
         }
         return super.onKeyDown(keyCode, event)
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (visible.isEmpty()) return super.onTouchEvent(event)
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                touchDownX = event.x
+                touchDownY = event.y
+                return true
+            }
+            MotionEvent.ACTION_UP -> {
+                val slop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
+                val dir = HomeTouch.swipeDirection(touchDownX, event.x, touchDownY, event.y, slop)
+                when (dir) {
+                    1 -> if (focusedIndex < visible.size - 1) {
+                        animateFocusTo(focusedIndex + 1)
+                        onStripeMoved()
+                    }
+                    -1 -> if (focusedIndex > 0) {
+                        animateFocusTo(focusedIndex - 1)
+                        onStripeMoved()
+                    }
+                    else -> {
+                        val factor = scale.factor(width, height)
+                        val dx = scale.offsetX(width, factor).toFloat()
+                        val dy = scale.offsetY(height, factor).toFloat()
+                        val map = HomeTouch.buildHitMap(
+                            HomeLayout.stripe(visible.size, focusedIndex.toFloat(), ThemeManager.tileScale(context)),
+                            factor,
+                            dx,
+                            dy,
+                        )
+                        val index = HomeTouch.hitTile(map, event.x, event.y)
+                        if (index == focusedIndex) {
+                            activate(visible[index!!])
+                        } else if (index != null) {
+                            animateFocusTo(index)
+                            onStripeMoved()
+                        }
+                    }
+                }
+                return true
+            }
+        }
+        return true
     }
 
     private fun animateFocusTo(target: Int) {

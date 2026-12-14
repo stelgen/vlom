@@ -20,6 +20,7 @@ enum class SoundId(val asset: String) {
     SELECTED("ControlsJellyButtonAquaSelected.wav"),
     LAUNCH("Launch.wav"),
     GLASS("ViewItemsVideoGlassBreaking.wav"),
+    ORIG_INTRO("Intro.wav"),
 }
 
 object SoundMap {
@@ -66,6 +67,13 @@ class SoundEngine(private val context: android.content.Context) {
 
     fun play(event: SoundMap.UiEvent) {
         val id = ids[SoundMap.soundFor(event)] ?: return
+        soundPool.play(id, 1f, 1f, 1, 0, 1f)
+    }
+
+    /** Интро-звук старт-экрана — direkt через SoundPool (без карты событий). */
+    fun playIntro() {
+        if (ids.isEmpty()) return
+        val id = ids[SoundId.ORIG_INTRO] ?: return
         soundPool.play(id, 1f, 1f, 1, 0, 1f)
     }
 
