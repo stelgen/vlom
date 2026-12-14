@@ -37,7 +37,6 @@ enum class SoundId(val asset: String) {
     ORIG_MINISELECT("mcml/blue/type10_MINISELECT_A.WAV.bin"),
     ORIG_ERROR("mcml/blue/type10_ERROR_A.WAV.bin"),
     ORIG_RECORDING_STARTED("mcml/blue/type10_RECORDINGSTARTED_A.WAV.bin"),
-=======
 }
 
 object SoundMap {
