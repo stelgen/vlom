@@ -26,6 +26,9 @@ enum class SoundId(val asset: String) {
      * blue-full). Имена ресурсов — оригинальные имена Vista; семантика по именам
      * вероятна, но НЕ верифицирована (ehshell недоступен), поэтому дефолтная карта
      * SoundMap не изменена. SELECT_A == 10_None (один и тот же md5 c77664...).
+     *
+     * R-7: ORIG_INTRO — интро-старт-экрана (jingle запуска shell), играется
+     * один раз на холодном старте из HomeView.playIntro().
      */
     ORIG_INTRO("mcml/blue/type10_INTRO_A.WAV.bin"),
     ORIG_PAGE_TRANSITION("mcml/blue/type10_PAGE_TRANSITION.WAV.bin"),
@@ -34,6 +37,7 @@ enum class SoundId(val asset: String) {
     ORIG_MINISELECT("mcml/blue/type10_MINISELECT_A.WAV.bin"),
     ORIG_ERROR("mcml/blue/type10_ERROR_A.WAV.bin"),
     ORIG_RECORDING_STARTED("mcml/blue/type10_RECORDINGSTARTED_A.WAV.bin"),
+=======
 }
 
 object SoundMap {
@@ -69,7 +73,9 @@ class SoundEngine(private val context: android.content.Context) {
         if (ids.isNotEmpty()) return
         SoundId.entries.forEach { id ->
             try {
-                context.assets.openFd("audio/${id.asset}").use { afd ->
+                // R-2-фикс: ORIG_* лежат не в audio/, а в mcml/ — путь уже полный
+                val path = if (id.asset.startsWith("mcml/")) id.asset else "audio/${id.asset}"
+                context.assets.openFd(path).use { afd ->
                     ids[id] = soundPool.load(afd, 1)
                 }
             } catch (e: Exception) {
@@ -80,6 +86,13 @@ class SoundEngine(private val context: android.content.Context) {
 
     fun play(event: SoundMap.UiEvent) {
         val id = ids[SoundMap.soundFor(event)] ?: return
+        soundPool.play(id, 1f, 1f, 1, 0, 1f)
+    }
+
+    /** R-7: интро-звук старт-экрана — напрямую через SoundPool (без карты событий). */
+    fun playIntro() {
+        if (ids.isEmpty()) return
+        val id = ids[SoundId.ORIG_INTRO] ?: return
         soundPool.play(id, 1f, 1f, 1, 0, 1f)
     }
 
