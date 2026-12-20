@@ -8,18 +8,20 @@ import org.junit.Test
 class SoundMapTest {
 
     @Test
-    fun `focus change maps to hover jelly`() {
-        assertEquals(SoundId.HOVER, SoundMap.soundFor(SoundMap.UiEvent.FOCUS_CHANGED))
+    fun `focus change maps to original shell focus sound`() {
+        // R-8: только оригиналы ehres — jelly-заглушки SDK больше не в карте
+        assertEquals(SoundId.ORIG_FOCUS, SoundMap.soundFor(SoundMap.UiEvent.FOCUS_CHANGED))
     }
 
     @Test
-    fun `click maps to selected jelly`() {
-        assertEquals(SoundId.SELECTED, SoundMap.soundFor(SoundMap.UiEvent.BUTTON_CLICK))
+    fun `click maps to original shell select sound`() {
+        assertEquals(SoundId.ORIG_SELECT, SoundMap.soundFor(SoundMap.UiEvent.BUTTON_CLICK))
     }
 
     @Test
-    fun `page enter maps to launch`() {
-        assertEquals(SoundId.LAUNCH, SoundMap.soundFor(SoundMap.UiEvent.PAGE_ENTER))
+    fun `page enter and leave map to original page transition`() {
+        assertEquals(SoundId.ORIG_PAGE_TRANSITION, SoundMap.soundFor(SoundMap.UiEvent.PAGE_ENTER))
+        assertEquals(SoundId.ORIG_PAGE_TRANSITION, SoundMap.soundFor(SoundMap.UiEvent.PAGE_LEAVE))
     }
 
     @Test
@@ -36,10 +38,10 @@ class SoundMapTest {
     }
 
     @Test
-    fun `original shell sounds are not mapped by default`() {
-        // семантика по именам не верифицирована — дефолтная карта неизменна
+    fun `every mapped event uses original ehres shell wav`() {
+        // R-8: карта событий shell целиком на оригинальных звуках (SoundMap дефолт)
         val mapped = SoundMap.UiEvent.entries.map { SoundMap.soundFor(it) }.toSet()
         val orig = SoundId.entries.filter { it.name.startsWith("ORIG_") }.toSet()
-        assertTrue(mapped.intersect(orig).isEmpty())
+        assertTrue(mapped.all { it in orig })
     }
 }

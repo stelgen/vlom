@@ -11,8 +11,8 @@ android {
         applicationId = "com.stelgen.vlom"
         minSdk = 28          // Android 9.0 (REQ-001 P2)
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.5.0"
+        versionCode = 5
+        versionName = "0.6.0"
         // REQ-001 P3: universal APK = arm32 + arm64 в одном APK
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")

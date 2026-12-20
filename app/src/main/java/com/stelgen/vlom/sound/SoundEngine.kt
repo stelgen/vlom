@@ -43,10 +43,12 @@ object SoundMap {
     enum class UiEvent { FOCUS_CHANGED, BUTTON_CLICK, PAGE_ENTER, PAGE_LEAVE }
 
     fun soundFor(event: UiEvent): SoundId = when (event) {
-        UiEvent.FOCUS_CHANGED -> SoundId.HOVER
-        UiEvent.BUTTON_CLICK -> SoundId.SELECTED
-        UiEvent.PAGE_ENTER -> SoundId.LAUNCH
-        UiEvent.PAGE_LEAVE -> SoundId.GLASS
+        // R-8: оригинальные shell-звуки ehres (семантика по именам ресурсов):
+        // Focus_A = движение фокуса, Select_A = выбор, PageTransition = вход/выход
+        UiEvent.FOCUS_CHANGED -> SoundId.ORIG_FOCUS
+        UiEvent.BUTTON_CLICK -> SoundId.ORIG_SELECT
+        UiEvent.PAGE_ENTER -> SoundId.ORIG_PAGE_TRANSITION
+        UiEvent.PAGE_LEAVE -> SoundId.ORIG_PAGE_TRANSITION
     }
 }
 
@@ -88,12 +90,36 @@ class SoundEngine(private val context: android.content.Context) {
         soundPool.play(id, 1f, 1f, 1, 0, 1f)
     }
 
-    /** R-7: интро-звук старт-экрана — напрямую через SoundPool (без карты событий). */
+    /**
+     * R-8: интро-джингл старт-экрана — ТОЛЬКО MediaPlayer: у SoundPool жёсткий
+     * буфер ~1МБ, а INTRO_A.WAV.bin ровно такого размера — SoundPool молча терял
+     * звук (причина «звука автозапуска нет» в v0.5.0).
+     */
     fun playIntro() {
-        if (ids.isEmpty()) return
-        val id = ids[SoundId.ORIG_INTRO] ?: return
-        soundPool.play(id, 1f, 1f, 1, 0, 1f)
+        if (introPlayer != null) return // уже играет
+        try {
+            val afd = context.assets.openFd(SoundId.ORIG_INTRO.asset)
+            val mp = android.media.MediaPlayer()
+            mp.setAudioAttributes(
+                android.media.AudioAttributes.Builder()
+                    .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build()
+            )
+            mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+            mp.setOnCompletionListener {
+                it.release()
+                introPlayer = null
+            }
+            mp.prepare()
+            mp.start()
+            introPlayer = mp
+        } catch (e: Exception) {
+            android.util.Log.w(TAG, "intro playback failed", e)
+        }
     }
+
+    private var introPlayer: android.media.MediaPlayer? = null
 
     fun release() {
         soundPool.release()

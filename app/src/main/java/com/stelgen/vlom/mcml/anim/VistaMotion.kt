@@ -11,6 +11,15 @@ object VistaMotion {
     /** Длительность перехода страниц (мс). */
     const val PAGE_MS = 350L
 
+    /** R-8: задержка появления i-го тайла каскадного старта (мс). */
+    const val START_STAGGER_MS = 70L
+
+    /** R-8: длительность влёта одного тайла каскадного старта (мс). */
+    const val START_TILE_MS = 450L
+
+    /** R-8: полный бюджет каскадного старта полосы (мс). */
+    const val START_TOTAL_MS = 900L
+
     /** Кривая затухания WMC shell (easeOutCubic): быстрый старт, мягкая посадка. */
     fun easeOutCubic(t: Float): Float {
         val x = t.coerceIn(0f, 1f)

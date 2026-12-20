@@ -56,10 +56,6 @@ class HomeView(
     private var focusTo = 0f
     private var focusAnimStart = 0L
     private var entryStart = 0L
-    private val entryTransition =
-        PageTransition(TransitionType.ENTER, durationMs = VistaMotion.PAGE_MS)
-    private var hasEntryLayer = false
-    private var entryLayerId = 0
     // V11: выход с тайла (page-leave перед запуском)
     private var exitStart = 0L
     private var exitTile: HomeTile? = null
@@ -70,6 +66,7 @@ class HomeView(
     private val skins = SkinBitmaps(context, theme)
     private val bgRect = RectF()
     private val tileRect = RectF()
+    private val innerRect = RectF()
     private val scale = DesignScale()
     private val palette = ThemeManager.palette(context)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -267,18 +264,6 @@ class HomeView(
 
         canvas.save()
 
-        // S4.2: анимация входа старт-скрина (пропускается во время exit-перехода)
-        if (!skipEntry) {
-            val entry = entryTransition.frame(System.currentTimeMillis() - entryStart)
-            if (System.currentTimeMillis() - entryStart < entryTransition.durationMs) {
-                canvas.translate(entry.offset * scale.basisWidth * factor, 0f)
-                val layer = canvas.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(),
-                    (entry.alpha.coerceIn(0f, 1f) * 255).toInt())
-                hasEntryLayer = true
-                entryLayerId = layer
-            }
-        }
-
         // S4.2: плавный слайд полосы (180мс, easeOutCubic)
         val t = ((System.currentTimeMillis() - focusAnimStart).toFloat() / FOCUS_ANIM_MS).coerceIn(0f, 1f)
         val ease = 1f - (1f - t) * (1f - t) * (1f - t)
@@ -290,9 +275,27 @@ class HomeView(
         canvas.translate(dx, dy)
         canvas.scale(factor, factor)
 
+        // R-8: каскадный старт в духе MCE — тайлы влетают слева направо
+        // (задержка START_STAGGER_MS на индекс, влёт START_TILE_MS, easeOutCubic)
+        val entryEl = System.currentTimeMillis() - entryStart
+        val entryActive = !skipEntry && entryEl < VistaMotion.START_TOTAL_MS
+
         placements.forEach { p ->
             val tile = visible.getOrNull(p.index) ?: return@forEach
-            drawTile(canvas, tile, p, p.index == focusedIndex)
+            if (entryActive) {
+                val delay = p.index * VistaMotion.START_STAGGER_MS
+                if (entryEl < delay) return@forEach // тайл ещё не появился
+                val te = ((entryEl - delay).toFloat() / VistaMotion.START_TILE_MS).coerceIn(0f, 1f)
+                val enter = VistaMotion.easeOutCubic(te)
+                canvas.save()
+                canvas.translate((1f - enter) * 220f, 0f)
+                paint.alpha = (enter * 255f).toInt().coerceIn(0, 255)
+                drawTile(canvas, tile, p, p.index == focusedIndex)
+                paint.alpha = 255
+                canvas.restore()
+            } else {
+                drawTile(canvas, tile, p, p.index == focusedIndex)
+            }
         }
         // заголовок старт-скрина
         paint.color = palette.text
@@ -301,10 +304,7 @@ class HomeView(
         paint.textAlign = Paint.Align.LEFT
         canvas.drawText("Vista", 60f, 120f, paint)
 
-        if (hasEntryLayer) {
-            canvas.restoreToCount(entryLayerId)
-            hasEntryLayer = false
-        }
+        if (entryActive) postInvalidateOnAnimation()
         canvas.restore()
     }
 
@@ -314,12 +314,15 @@ class HomeView(
         val skin = SkinCatalog.forTile(tile, theme)
 
         if (focused) {
-            // S4.1: большой стеклянный тайл фокуса — оригинальный PNG (аспект 1:1 с ячейкой)
-            val focusBmp = skin?.focus?.let { skins.get(it) }
-                ?: skins.get(SkinCatalog.focusBackground)
-            if (focusBmp != null) {
-                canvas.drawBitmap(focusBmp, null, rect, paint)
-
+            // R-8: корпус композитный — фокус = стекло (QUICKLINK.BACKGROUND 258x145)
+            // ПЛЮС контент-слой (QUICKLINK.<N>.FOCUS 258x145). Раньше рисовался только
+            // один из них — отсюда «пустое стекло» (причина жалобы на v0.5.0).
+            skins.get(SkinCatalog.focusBackground)?.let {
+                canvas.drawBitmap(it, null, rect, paint)
+            }
+            val content = skin?.focus?.let { skins.get(it) }
+            if (content != null) {
+                canvas.drawBitmap(content, null, rect, paint)
                 if (!tile.builtIn) {
                     // app/web-тайтл: иконка APK по центру + русская подпись
                     icons.iconFor(tile)?.let { d ->
@@ -336,16 +339,31 @@ class HomeView(
                 }
                 return
             }
-            // fallback: цветная палитра + рамка
-            paint.style = Paint.Style.FILL
-            paint.color = palette.accentFocus
-            paint.alpha = 235
-            canvas.drawRoundRect(rect, 10f, 10f, paint)
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = 4f
-            paint.color = 0xFFFFFFFF.toInt()
-            canvas.drawRoundRect(rect, 10f, 10f, paint)
-            drawLabel(canvas, tile.label, rect.centerX(), rect.centerY(), 30f)
+            // нет FOCUS-слоя (Frigate/Погода/приложения): контент — NOFOCUS-битмап
+            // по центру стекла (~62% ширины), как Vista подкладывает для оверлей-тайтлов
+            val nofocus = skin?.nofocus?.let { skins.get(it) }
+            if (nofocus != null) {
+                val innerW = rect.width() * 0.62f
+                val innerH = innerW * nofocus.height / nofocus.width
+                val innerTop = rect.centerY() - innerH / 2f - rect.height() * 0.04f
+                innerRect.set(
+                    rect.centerX() - innerW / 2f, innerTop,
+                    rect.centerX() + innerW / 2f, innerTop + innerH,
+                )
+                canvas.drawBitmap(nofocus, null, innerRect, paint)
+            } else {
+                icons.iconFor(tile)?.let { d ->
+                    val size = 128f
+                    d.setBounds(
+                        (rect.centerX() - size / 2f).toInt(),
+                        (rect.centerY() - size / 2f).toInt(),
+                        (rect.centerX() + size / 2f).toInt(),
+                        (rect.centerY() + size / 2f).toInt(),
+                    )
+                    d.draw(canvas)
+                }
+                if (!tile.builtIn) drawLabel(canvas, tile.label, rect.centerX(), rect.bottom - 34f, 26f)
+            }
             return
         }
 
