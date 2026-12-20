@@ -77,6 +77,13 @@ class FocusModel(
         return true
     }
 
+    /** Установить фокус по индексу (тач/программно). Возвращает true при смене. */
+    fun focusAt(index: Int): Boolean {
+        if (index !in focusables.indices || index == focusedIndex) return false
+        focusedIndex = index
+        return true
+    }
+
     private fun RenderNode.center(): Pair<Float, Float> {
         val g = geometry
         val left = g.left ?: 0

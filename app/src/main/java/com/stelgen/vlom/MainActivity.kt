@@ -15,7 +15,7 @@ import com.stelgen.vlom.shell.TileRepository
 import com.stelgen.vlom.shell.TileSettings
 import com.stelgen.vlom.frigate.FrigateTileActivity
 import com.stelgen.vlom.media.MediaBrowserActivity
-import com.stelgen.vlom.ui.HomeView
+import com.stelgen.vlom.ui.McmlStartView
 import com.stelgen.vlom.ui.RecoveryActivity
 import com.stelgen.vlom.ui.SettingsActivity
 import com.stelgen.vlom.ui.WeatherActivity
@@ -32,7 +32,7 @@ class MainActivity : Activity() {
     private var createdAtMs = 0L
     private var lastSettingsJson: String? = null
     private var healthyMarked = false
-    private var homeView: HomeView? = null
+    private var homeView: McmlStartView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         if (BuildConfig.DEBUG) {
@@ -86,7 +86,7 @@ class MainActivity : Activity() {
     private fun showHome(guard: CrashGuard) {
         val settings = loadSettings()
         lastSettingsJson = TileSettingsCodecJson(settings)
-        homeView = HomeView(this, settings) { tile ->
+        homeView = McmlStartView(this, settings) { tile ->
             when (tile.id) {
                 BuiltInTiles.SETTINGS ->
                         startActivityForResult(

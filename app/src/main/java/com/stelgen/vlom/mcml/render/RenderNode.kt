@@ -22,6 +22,10 @@ sealed class RenderNode {
     abstract val geometry: Geometry
     abstract val children: List<RenderNode>
 
+    /** Все потомки (рекурсивно) — зеркало McmlElement.allChildren. */
+    val allChildren: Sequence<RenderNode>
+        get() = children.asSequence() + children.asSequence().flatMap { it.allChildren }
+
     data class Geometry(
         val left: Int? = null,
         val top: Int? = null,
@@ -37,6 +41,8 @@ sealed class RenderNode {
         override val geometry: Geometry,
         override val children: List<RenderNode>,
         val layoutPos: String? = null,
+        /** R-4: индекс тайла старт-меню (каскадный старт + раскладка стрипа). */
+        val stagger: Int? = null,
     ) : RenderNode()
 
     data class Text(
@@ -101,11 +107,13 @@ object RenderNodeBuilder {
                     id = id, cls = cls, geometry = geometry,
                     children = element.children.map { build(it) },
                     layoutPos = element.attr("LayoutPos"),
+                    stagger = element.attr("stagger")?.toIntOrNull(),
                 )
             else -> RenderNode.Panel(
                 id = id, cls = cls, geometry = geometry,
                 children = element.children.map { build(it) },
                 layoutPos = element.attr("LayoutPos"),
+                stagger = element.attr("stagger")?.toIntOrNull(),
             )
         }
     }
