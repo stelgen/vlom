@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- REQ-001 P6: UI только русский; строки русской локализации Vista MCE придут в фазе 2 -->
-    <string name="app_name">Vista (VLOM)</string>
+    <string name="app_name">VLOM launcher</string>
     <string name="settings_title">Настройки тайтлов</string>
     <string name="settings_add_app">Добавить приложение</string>
     <string name="settings_done">Готово</string>
@@ -16,6 +16,19 @@
     <string name="settings_accent_purple">Пурпурный</string>
     <string name="settings_accent_red">Красный</string>
     <string name="settings_tile_scale">Масштаб тайлов: %1$s</string>
+
+    <!-- R-10.4: фон разделов -->
+    <string name="settings_bg_sections">Фон разделов: %1$s</string>
+    <string name="settings_bg_single">Единый</string>
+    <string name="settings_bg_by_section">По разделам</string>
+
+    <!-- R-10.7: группы настроек (Vista MCE «Tasks»-структура) -->
+    <string name="settings_group_look">Оформление</string>
+    <string name="settings_group_media">Медиа</string>
+    <string name="settings_group_system">Система</string>
+    <string name="settings_back">Назад</string>
+    <string name="settings_request_media">Запросить доступ к медиа</string>
+    <string name="settings_about">О приложении: VLOM launcher v%1$s</string>
 
     <!-- S2.4: бэкап/восстановление настроек -->
     <string name="settings_export">Экспорт настроек</string>
@@ -35,6 +48,7 @@
     <string name="recovery_reset_done">Настройки сброшены</string>
 
     <string name="weather_title">Погода</string>
+    <string name="weather_no_data">Нет данных</string>
     <string name="weather_offline">Нет соединения с Open-Meteo</string>
     <string name="weather_no_city">Город не определён</string>
     <string name="weather_current_fmt">%1$s°  %2$s</string>

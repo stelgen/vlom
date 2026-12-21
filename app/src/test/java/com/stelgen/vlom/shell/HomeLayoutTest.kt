@@ -34,21 +34,30 @@ class HomeLayoutTest {
     }
 
     @Test
-    fun `stripe tileScale does not change cell centers or pitch`() {
-        val p1 = HomeLayout.stripe(4, 1, 1.0f)
-        val p2 = HomeLayout.stripe(4, 1, 1.1f)
-        // центры ячеек (x + w/2) не меняются при смене tileScale
-        for (i in p1.indices) {
-            val c1 = p1[i].x + p1[i].width / 2f
-            val c2 = p2[i].x + p2[i].width / 2f
-            assertEquals(c1, c2, 0.5f)
+    fun `stripe no overlap at any tileScale`() {
+        // R-10: старый инвариант «pitch всегда TILE_W+GAP» дал наложение
+        // (фокус 1.18 + сосед 0.94 требуют 445+px против шага 444px).
+        // Новый: при любом tileScale тайлы не перекрываются (правый край <= левый край соседа).
+        for (ts in listOf(0.9f, 1.0f, 1.1f)) {
+            for (focus in listOf(0, 1, 2, 3)) {
+                val p = HomeLayout.stripe(4, focus, ts)
+                for (i in 0 until p.size - 1) {
+                    val right = p[i].x + p[i].width
+                    val nextLeft = p[i + 1].x
+                    val msg = "overlap tileScale=" + ts + " focus=" + focus +
+                        " i=" + i + ": right=" + right + " nextLeft=" + nextLeft
+                    assertTrue(msg, nextLeft >= right - 0.5f)
+                }
+            }
         }
-        // расстояние между центрами соседей = pitch = TILE_W + GAP (не зависит от scale)
-        assertEquals(
-            HomeLayout.TILE_W + HomeLayout.GAP,
-            (p2[1].x + p2[1].width / 2f) - (p2[0].x + p2[0].width / 2f),
-            0.5f,
-        )
+        // шаг сосед|фокус больше старого pitch (место под растяжение добавлено),
+        // шаг фокус|сосед тоже: расстояние центров >= TILE_W + GAP
+        val p = HomeLayout.stripe(4, 1, 1.0f)
+        val c = p.map { it.x + it.width / 2f }
+        assertTrue(c[1] - c[0] >= HomeLayout.TILE_W + HomeLayout.GAP - 0.5f)
+        assertTrue(c[2] - c[1] >= HomeLayout.TILE_W + HomeLayout.GAP - 0.5f)
+        // фокус остаётся в центре экрана
+        assertEquals(HomeLayout.BASIS_W / 2f, c[1], 0.5f)
     }
 
     @Test

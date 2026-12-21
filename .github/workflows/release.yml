@@ -28,7 +28,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build release APK
-        run: ./gradlew assembleRelease testDebugUnitTest --stacktrace
+        run: ./gradlew renameReleaseApk testDebugUnitTest --stacktrace
 
       - name: Create GitHub Release
         env:

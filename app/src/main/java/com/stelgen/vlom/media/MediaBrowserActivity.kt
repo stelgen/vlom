@@ -17,6 +17,7 @@ import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
 import com.stelgen.vlom.R
+import com.stelgen.vlom.shell.SectionTints
 import com.stelgen.vlom.sound.SoundEngine
 import com.stelgen.vlom.sound.SoundMap
 import com.stelgen.vlom.ui.FontLoader
@@ -32,6 +33,18 @@ import com.stelgen.vlom.ui.MceStyle
  * Плееры: Музыка -> [MusicPlayerActivity] (плейлист), Видео (локальный файл) ->
  * [VideoPlayerActivity], Картинки -> [GalleryActivity]; SMB — легаси VideoActivity.
  */
+/** R-10.5: набор медиа-пермишенов — public, чтобы MainActivity запросил их на старте. */
+val MEDIA_PERMISSIONS: List<String> =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        listOf(
+            Manifest.permission.READ_MEDIA_AUDIO,
+            Manifest.permission.READ_MEDIA_VIDEO,
+            Manifest.permission.READ_MEDIA_IMAGES,
+        )
+    } else {
+        listOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+    }
+
 class MediaBrowserActivity : Activity() {
 
     private lateinit var mediaSource: MediaSource
@@ -72,7 +85,7 @@ class MediaBrowserActivity : Activity() {
     }
 
     private fun buildUi() {
-        root = FrameLayout(this).apply { background = MceStyle.aurora(this) }
+        root = FrameLayout(this).apply { background = MceStyle.aurora(this, section = SectionTints.MEDIA) }
 
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -124,16 +137,9 @@ class MediaBrowserActivity : Activity() {
         requestPermissions(denied.toTypedArray(), REQ_MEDIA)
     }
 
-    private fun mediaPermissions(): List<String> =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            listOf(
-                Manifest.permission.READ_MEDIA_AUDIO,
-                Manifest.permission.READ_MEDIA_VIDEO,
-                Manifest.permission.READ_MEDIA_IMAGES,
-            )
-        } else {
-            listOf(Manifest.permission.READ_EXTERNAL_STORAGE)
-        }
+    private fun mediaPermissions(): List<String> = MEDIA_PERMISSIONS
+
+
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)

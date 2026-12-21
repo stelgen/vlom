@@ -16,11 +16,16 @@ import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
+import com.stelgen.vlom.BuildConfig
 import com.stelgen.vlom.R
 import com.stelgen.vlom.shell.AppRepository
 import com.stelgen.vlom.shell.BuiltInTiles
 import com.stelgen.vlom.shell.HomeTile
+import com.stelgen.vlom.shell.SectionTints
 import com.stelgen.vlom.shell.SettingsBackup
+import com.stelgen.vlom.media.MediaBrowserActivity
+import com.stelgen.vlom.sound.SoundEngine
+import com.stelgen.vlom.sound.SoundMap
 import com.stelgen.vlom.shell.SharedPreferencesTileStore
 import com.stelgen.vlom.shell.SkinBitmaps
 import com.stelgen.vlom.shell.ThemeManager
@@ -52,7 +57,10 @@ class SettingsActivity : Activity() {
 
     private lateinit var skins: SkinBitmaps
     private lateinit var root: LinearLayout
+    // R-10: MCE-звуки и в настройках (фокус/клик/переход страниц подменю)
+    private val sounds = SoundEngine(this)
     private val mceButtons = mutableListOf<TextView>()
+    private var page = Page.ROOT
 
     companion object {
         private const val REQ_EXPORT = 1001
@@ -74,91 +82,154 @@ class SettingsActivity : Activity() {
             .takeIf { it >= 0 } ?: 1
 
         skins = MceStyle.skins(this)
+        sounds.loadAll()
+        showPage(Page.ROOT)
+    }
 
+    /**
+     * R-10.7: структура в духе Vista MCE «Tasks» — корневая страница с группами
+     * (Оформление / Медиа / Система), каждая группа — своё подменю, из подменю
+     * «Назад» возвращает к корню. Страницы перерисовываются (тэкки скролла
+     * ListView работает нативно), звуки — SoundEngine MCE.
+     */
+    private fun showPage(p: Page) {
+        page = p
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(px(56), px(32), px(56), px(32))
         }
-        MceStyle.applyBackground(root, skins)
+        MceStyle.aurora(root, section = SectionTints.SETTINGS).let { root.background = it }
+        mceButtons.clear()
+        sounds.play(SoundMap.UiEvent.PAGE_ENTER)
 
         root.addView(TextView(this).apply {
-            text = getString(R.string.settings_title)
+            text = when (p) {
+                Page.ROOT -> getString(R.string.settings_title)
+                Page.LOOK -> getString(R.string.settings_group_look)
+                Page.MEDIA -> getString(R.string.settings_group_media)
+                Page.SYSTEM -> getString(R.string.settings_group_system)
+            }
             textSize = 26f
             setTextColor(0xFFFFFFFF.toInt())
             typeface = FontLoader.get(context, FontLoader.Style.SEMIBOLD)
             setPadding(0, 0, 0, px(20))
         })
 
-        addMceButton(getString(R.string.settings_add_app)) {
-            startActivity(Intent(this, AddAppActivity::class.java))
-        }
-
-        // S4.3: выбор темы Blue/Black/Green
-        addMceButton(getString(R.string.settings_theme, ThemeManager.current(this).label)) { btn ->
-            val list = ThemeManager.Theme.entries
-            val next = list[(list.indexOf(ThemeManager.current(this)) + 1) % list.size]
-            ThemeManager.set(this, next)
-            btn.text = getString(R.string.settings_theme, next.label)
-            applyTheme()
-        }
-
-        // S2.4/TASK-03: пользовательский акцентный цвет
-        addMceButton(getString(R.string.settings_accent, accentChoices[accentIndex].first)) { btn ->
-            accentIndex = (accentIndex + 1) % accentChoices.size
-            val (label, color) = accentChoices[accentIndex]
-            btn.text = getString(R.string.settings_accent, label)
-            ThemeManager.setAccentColor(this, color)
-        }
-
-        // S2.4/TASK-03: масштаб тайлов
-        addMceButton(getString(R.string.settings_tile_scale, fmt(tileScales[tileScaleIndex]))) { btn ->
-            tileScaleIndex = (tileScaleIndex + 1) % tileScales.size
-            val scale = tileScales[tileScaleIndex]
-            btn.text = getString(R.string.settings_tile_scale, fmt(scale))
-            ThemeManager.setTileScale(this, scale)
-        }
-
-        // S2.4: бэкап/восстановление настроек
-        addMceButton(getString(R.string.settings_export)) {
-            pendingExportJson = SettingsBackup.encode(
-                settings,
-                ThemeManager.current(this).id,
-                currentCity(),
-            )
-            val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                setType("application/json")
-                putExtra(Intent.EXTRA_TITLE, getString(R.string.settings_backup_filename))
+        when (p) {
+            Page.ROOT -> {
+                addMceButton(getString(R.string.settings_group_look)) { showPage(Page.LOOK) }
+                addMceButton(getString(R.string.settings_group_media)) { showPage(Page.MEDIA) }
+                addMceButton(getString(R.string.settings_group_system)) { showPage(Page.SYSTEM) }
             }
-            startActivityForResult(intent, REQ_EXPORT)
-        }
 
-        addMceButton(getString(R.string.settings_import)) {
-            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                setType("application/json")
+            Page.LOOK -> {
+                backRow()
+                // S4.3: выбор темы Blue/Black/Green
+                addMceButton(getString(R.string.settings_theme, ThemeManager.current(this).label)) { btn ->
+                    val list = ThemeManager.Theme.entries
+                    val next = list[(list.indexOf(ThemeManager.current(this)) + 1) % list.size]
+                    ThemeManager.set(this, next)
+                    btn.text = getString(R.string.settings_theme, next.label)
+                    applyTheme()
+                }
+                // S2.4/TASK-03: пользовательский акцентный цвет
+                addMceButton(getString(R.string.settings_accent, accentChoices[accentIndex].first)) { btn ->
+                    accentIndex = (accentIndex + 1) % accentChoices.size
+                    val (label, color) = accentChoices[accentIndex]
+                    btn.text = getString(R.string.settings_accent, label)
+                    ThemeManager.setAccentColor(this, color)
+                }
+                // S2.4/TASK-03: масштаб тайлов
+                addMceButton(getString(R.string.settings_tile_scale, fmt(tileScales[tileScaleIndex]))) { btn ->
+                    tileScaleIndex = (tileScaleIndex + 1) % tileScales.size
+                    val scale = tileScales[tileScaleIndex]
+                    btn.text = getString(R.string.settings_tile_scale, fmt(scale))
+                    ThemeManager.setTileScale(this, scale)
+                }
+                // R-10.4: фон разделов (единый / по разделам)
+                addMceButton(
+                    getString(
+                        R.string.settings_bg_sections,
+                        bgSectionLabel(ThemeManager.bgPerSection(this)),
+                    ),
+                ) { btn ->
+                    val next = !ThemeManager.bgPerSection(this)
+                    ThemeManager.setBgPerSection(this, next)
+                    btn.text = getString(R.string.settings_bg_sections, bgSectionLabel(next))
+                    applyTheme()
+                }
             }
-            startActivityForResult(intent, REQ_IMPORT)
-        }
 
-        val listView = ListView(this)
-        adapter = TileAdapter()
-        listView.adapter = adapter
-        listView.setDivider(null)
-        root.addView(
-            listView,
-            LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
-            )
-        )
+            Page.MEDIA -> {
+                backRow()
+                addMceButton(getString(R.string.settings_add_app)) {
+                    startActivity(Intent(this, AddAppActivity::class.java))
+                }
+                addMceButton(getString(R.string.settings_request_media)) {
+                    // R-10.5: экран медиатеки сам запросит недостающие гранты
+                    startActivity(Intent(this, MediaBrowserActivity::class.java))
+                }
+                val listView = ListView(this)
+                adapter = TileAdapter()
+                listView.adapter = adapter
+                listView.setDivider(null)
+                root.addView(
+                    listView,
+                    LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f,
+                    ),
+                )
+            }
 
-        addMceButton(getString(R.string.settings_done)) {
-            store.save(settings)
-            setResult(RESULT_OK)
-            finish()
+            Page.SYSTEM -> {
+                backRow()
+                // S2.4: бэкап/восстановление настроек
+                addMceButton(getString(R.string.settings_export)) {
+                    pendingExportJson = SettingsBackup.encode(
+                        settings,
+                        ThemeManager.current(this).id,
+                        currentCity(),
+                    )
+                    val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        setType("application/json")
+                        putExtra(Intent.EXTRA_TITLE, getString(R.string.settings_backup_filename))
+                    }
+                    startActivityForResult(intent, REQ_EXPORT)
+                }
+                addMceButton(getString(R.string.settings_import)) {
+                    val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        setType("application/json")
+                    }
+                    startActivityForResult(intent, REQ_IMPORT)
+                }
+                addMceButton(getString(R.string.settings_about, BuildConfig.VERSION_NAME)) { }
+                addMceButton(getString(R.string.settings_done)) {
+                    store.save(settings)
+                    setResult(RESULT_OK)
+                    finish()
+                }
+            }
         }
 
         setContentView(root)
+    }
+
+    override fun onDestroy() {
+        sounds.release()
+        super.onDestroy()
+    }
+
+    private enum class Page { ROOT, LOOK, MEDIA, SYSTEM }
+
+    private fun bgSectionLabel(by: Boolean): String =
+        getString(
+            if (by) R.string.settings_bg_by_section else R.string.settings_bg_single,
+        )
+
+    private fun backRow() {
+        addMceButton(getString(R.string.settings_back)) { showPage(Page.ROOT) }
     }
 
     /** MCE-кнопка: стеклянная полоса на всю ширину контента. */
@@ -169,7 +240,7 @@ class SettingsActivity : Activity() {
             isFocusableInTouchMode = true
             minHeight = px(52)
             MceStyle.button(this, skins)
-            setOnClickListener { onClick(this) }
+            setOnClickListener { sounds.play(SoundMap.UiEvent.BUTTON_CLICK); onClick(this) }
             mceButtons += this
         }.also { btn ->
             root.addView(
@@ -183,7 +254,7 @@ class SettingsActivity : Activity() {
     /** После смены темы — пересобрать скин (фон, кнопки, строки). */
     private fun applyTheme() {
         skins = MceStyle.skins(this)
-        MceStyle.applyBackground(root, skins)
+        MceStyle.aurora(root, section = SectionTints.SETTINGS).let { root.background = it }
         mceButtons.forEach { MceStyle.button(it, skins) }
         adapter.notifyDataSetChanged()
     }

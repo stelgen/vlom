@@ -33,10 +33,10 @@ class HomeTouchTest {
     fun `hit between tiles to null`() {
         val placements = HomeLayout.stripe(3, 1, 1.0f)
         val map = HomeTouch.buildHitMap(placements, 1.0f, 0f, 0f)
-        // MCE: фокусный тайл перекрывает соседей — зазора нет, стык = тайл 0 (первый rect по индексу)
+        // R-10: наложений больше нет — между тайлами зазор (GAP), стык = null
         val x = (placements[0].x + placements[0].width + placements[1].x) / 2f
         val y = centerY(placements[0])
-        assertEquals(0, HomeTouch.hitTile(map, x, y))
+        assertNull(HomeTouch.hitTile(map, x, y))
     }
 
     @Test

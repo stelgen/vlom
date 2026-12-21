@@ -6,6 +6,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.TextView
 import com.stelgen.vlom.shell.SkinBitmaps
+import com.stelgen.vlom.shell.SectionTints
 import com.stelgen.vlom.shell.ThemeManager
 
 /**
@@ -38,9 +39,16 @@ object MceStyle {
         view.background = stretched(view.context, skins, BG)
     }
 
-    /** Живой фон (R-9 Aurora): слои ehres дрейфуют и светятся; фолбэк — статический BG. */
-    fun aurora(view: View): AuroraBackground =
-        AuroraBackground(view.context, ThemeManager.current(view.context).id).also { view.background = it }
+    /**
+     * Живой фон (R-9 Aurora): слои ehres дрейфуют и светятся; фолбэк — статический BG.
+     * R-10.4: section — имя раздела; если в настройках включены «оттенки по
+     * разделам», фон мягко подкрашивается (SectionTints), иначе единый.
+     */
+    fun aurora(view: View, section: String? = null): AuroraBackground {
+        val c = view.context
+        val tint = if (ThemeManager.bgPerSection(c)) SectionTints.tintFor(section) else 0
+        return AuroraBackground(c, ThemeManager.current(c).id, tint).also { view.background = it }
+    }
 
     /**
      * Стеклянная кнопка/строка: в фокусе — стеклянный акцент GLASSY.BUTTON.FOCUS,

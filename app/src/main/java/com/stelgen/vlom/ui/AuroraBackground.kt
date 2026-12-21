@@ -15,18 +15,26 @@ import android.view.animation.LinearInterpolator
 import com.stelgen.vlom.shell.SkinBitmaps
 
 /**
- * R-9 Aurora: живой фон в стиле Vista MCE из оригинальных слоёв ehres
- * (type10_COMMON.BACKGROUND.*). Базовый градиент NEWGRAD/GRAD2; поверх —
- * медленно дрейфующие стеклянные шарды (SHARD*) и «дышащее» северное
- * сияние (LAYER3/LAYER4 в режиме SCREEN) со световым лучом LITESHARD.
+ * R-9/R-10.3 Aurora: живой фон в стиле Vista MCE из оригинальных слоёв ehres.
  *
- * Анимация — ValueAnimator ~24fps через invalidateSelf; старт/пауза по
- * setVisible (Drawable получает колбэк от View) — вне экрана ни кадра.
- * Все ресурсы — оригинальные скин-битмапы; отсутствие ассета деградирует
- * в статический градиент (фолбэк без красок).
+ * R-10.3 (бесшовность): каждый дрейфующий слой — marquee-петля: битмап
+ * рисуется в двух позициях (x и x - span), потому стык при «перевороте»
+ * периода невозможен; альфа дышит синусом (тоже непрерывно). Световой
+ * луч — ping-pong sweep (скорость меняется плавно, направление реверс —
+ * рывка нет). Добавлены шарды SHARDA1/SHARDA3/SHARDB1 — больше стекла.
+ *
+ * R-10.4 (оттенок раздела): необязательный мягкий аргб-мист в конце draw
+ * (SectionTints); null — фон единый на всех экранах.
+ *
+ * Анимация — ValueAnimator ~24fps через invalidateSelf; пауза вне экрана.
+ * Отсутствие ассета деградирует в статический градиент.
  */
 @Suppress("DEPRECATION")
-class AuroraBackground(context: Context, theme: String) : Drawable() {
+class AuroraBackground(
+    context: Context,
+    theme: String,
+    private val sectionTint: Int? = null,
+) : Drawable() {
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val matrix = Matrix()
@@ -39,6 +47,9 @@ class AuroraBackground(context: Context, theme: String) : Drawable() {
     private val auroraB = skins.get("type10_COMMON.BACKGROUND.LAYER4.PNG.png")
     private val shardA = skins.get("type10_COMMON.BACKGROUND.SHARDA2.PNG.png")
     private val shardB = skins.get("type10_COMMON.BACKGROUND.SHARDB3.PNG.png")
+    private val shardC = skins.get("type10_COMMON.BACKGROUND.SHARDA1.PNG.png")
+    private val shardD = skins.get("type10_COMMON.BACKGROUND.SHARDA3.PNG.png")
+    private val shardE = skins.get("type10_COMMON.BACKGROUND.SHARDB1.PNG.png")
     private val lite = skins.get("type10_COMMON.BACKGROUND.LITESHARD.PNG.png")
 
     private var t = 0f // фаза 0..1 (цикл 24с)
@@ -69,10 +80,19 @@ class AuroraBackground(context: Context, theme: String) : Drawable() {
         }
         if (w <= 0 || h <= 0) return
 
-        // 1. База: оригинальный градиент + мягкое сияние ядра
+        // 1. База: оригинальный градиент — R-10.3 cover-fit под ЛЮБОЕ соотношение
+        // (масштаб max(w/bw, h/bh), центр в экране — без искажения и без чёрных полос)
         gradBase?.let {
             matrix.reset()
-            matrix.setScale(w / it.width.toFloat(), h / it.height.toFloat())
+            val scale = maxOf(
+                w / it.width.toFloat(),
+                h / it.height.toFloat(),
+            )
+            matrix.setScale(scale, scale)
+            matrix.postTranslate(
+                (w - it.width * scale) / 2f,
+                (h - it.height * scale) / 2f,
+            )
             canvas.drawBitmap(it, matrix, paint)
         } ?: run {
             paint.shader = LinearGradient(
@@ -83,17 +103,20 @@ class AuroraBackground(context: Context, theme: String) : Drawable() {
             paint.shader = null
         }
 
-        // 2. Северное сияние: два ленточных слоя в SCREEN, дрейф + пульс альфы
+        // 2. Северное сияние: ленты в SCREEN, бесшовный marquee-дрейф + пульс альфы
         paint.xfermode = PorterDuffXfermode(PorterDuff.Mode.SCREEN)
-        drift(canvas, auroraA, phase = 0.0f, periodFrac = 1.7f, baseAlpha = 0.34f, breathe = 0.30f, yFrac = 0.05f, scaleY = 0.55f)
-        drift(canvas, auroraB, phase = 0.5f, periodFrac = 1.25f, baseAlpha = 0.26f, breathe = 0.34f, yFrac = 0.18f, scaleY = 0.40f)
+        drift(canvas, auroraA, phase = 0.0f, bwFrac = 1.7f, baseAlpha = 0.34f, breathe = 0.30f, yFrac = 0.05f, scaleY = 0.55f)
+        drift(canvas, auroraB, phase = 0.5f, bwFrac = 1.25f, baseAlpha = 0.26f, breathe = 0.34f, yFrac = 0.18f, scaleY = 0.40f)
 
-        // 3. Стеклянные шарды: крупные плоскости, медленный пассивный дрейф
+        // 3. Стеклянные шарды: R-10.3 три новых слоя — глубже стекло
         paint.xfermode = null
-        drift(canvas, shardA, phase = 0.25f, periodFrac = 2.4f, baseAlpha = 0.16f, breathe = 0.06f, yFrac = -0.10f, scaleY = 1.0f, additive = false)
-        drift(canvas, shardB, phase = 0.75f, periodFrac = 1.9f, baseAlpha = 0.12f, breathe = 0.06f, yFrac = 0.22f, scaleY = 1.0f, additive = false)
+        drift(canvas, shardA, phase = 0.25f, bwFrac = 2.4f, baseAlpha = 0.16f, breathe = 0.06f, yFrac = -0.10f, scaleY = 1.0f, additive = false)
+        drift(canvas, shardB, phase = 0.75f, bwFrac = 1.9f, baseAlpha = 0.12f, breathe = 0.06f, yFrac = 0.22f, scaleY = 1.0f, additive = false)
+        drift(canvas, shardC, phase = 0.10f, bwFrac = 2.8f, baseAlpha = 0.10f, breathe = 0.05f, yFrac = 0.32f, scaleY = 0.9f, additive = false)
+        drift(canvas, shardD, phase = 0.60f, bwFrac = 2.1f, baseAlpha = 0.09f, breathe = 0.05f, yFrac = -0.02f, scaleY = 1.1f, additive = false)
+        drift(canvas, shardE, phase = 0.40f, bwFrac = 3.0f, baseAlpha = 0.08f, breathe = 0.04f, yFrac = 0.50f, scaleY = 0.8f, additive = false)
 
-        // 4. Световой луч: одиночный LITESHARD-свип слева направо (блеск стекла)
+        // 4. Световой луч: ping-pong LITESHARD-свип (блеск стекла)
         paint.xfermode = PorterDuffXfermode(PorterDuff.Mode.SCREEN)
         lite?.let {
             val lw = w * 1.1f
@@ -106,19 +129,31 @@ class AuroraBackground(context: Context, theme: String) : Drawable() {
         }
         paint.xfermode = null
         paint.alpha = 255
+
+        // 5. R-10.4: мягкий оттенок раздела (не перекрывает — лишь подкрашивает)
+        sectionTint?.let { if (it != 0) {
+            paint.color = it
+            canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
+            paint.color = 0xFFFFFFFF.toInt()
+        } }
     }
 
     /** Тлеющее сияние: альфа = базовая + дышащая синусоидальная компонента. */
-    private fun breathe(baseAlpha: Float, breathe: Float, t: Float, phase: Float): Int =
+    private fun breatheAlpha(baseAlpha: Float, breathe: Float, t: Float, phase: Float): Int =
         (255 * (baseAlpha + breathe * kotlin.math.sin(TWO_PI * (t + phase))))
             .toInt().coerceIn(0, 255)
 
-    /** Горизонтальный дрейф слоя с заворотом (bitmap шире экрана идёт по кругу). */
+    /**
+     * R-10.3: бесшовный marquee-дрейф. Две копии слоя со сдвигом ровно bw
+     * (x и x - bw), ход x0 = -bw + frac*bw — окно покрытия скользит, стык
+     * копий всегда закрыт; при замыкании периода x0 = -bw идентично x0 = 0.
+     * Разная bwFrac даёт слоям разную скорость (px/s = bw / 24с).
+     */
     private fun drift(
         canvas: Canvas,
         bmp: Bitmap?,
         phase: Float,
-        periodFrac: Float,
+        bwFrac: Float,
         baseAlpha: Float,
         breathe: Float,
         yFrac: Float,
@@ -126,18 +161,17 @@ class AuroraBackground(context: Context, theme: String) : Drawable() {
         additive: Boolean = true,
     ) {
         if (bmp == null) return
-        val bw = w * 1.6f
+        val bw = w * bwFrac
         val bh = h * scaleY
-        val x0 = if (additive) {
-            -bw * 0.2f + (t * periodFrac % 1f) * bw * 0.4f
-        } else {
-            -bw * 0.3f + (t * periodFrac % 1f) * bw * 0.6f
+        val frac = (t + phase) % 1f
+        val x0 = -bw + frac * bw
+        paint.alpha = breatheAlpha(baseAlpha, breathe, t, phase)
+        for (k in 0..1) {
+            matrix.reset()
+            matrix.setScale(bw / bmp.width, bh / bmp.height)
+            matrix.postTranslate(x0 + k * -bw, h * yFrac)
+            canvas.drawBitmap(bmp, matrix, paint)
         }
-        matrix.reset()
-        matrix.setScale(bw / bmp.width, bh / bmp.height)
-        matrix.postTranslate(x0, h * yFrac)
-        paint.alpha = breathe(baseAlpha, breathe, t, phase)
-        canvas.drawBitmap(bmp, matrix, paint)
     }
 
     /** Фаза луча 0..1 с ease для «дыхания» скорости (лёгкое ускорение в центре). */

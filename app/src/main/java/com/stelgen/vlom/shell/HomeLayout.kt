@@ -52,20 +52,43 @@ object HomeLayout {
         require(count >= 0) { "count must be non-negative" }
         val fi = focused.coerceIn(0f, (count - 1).coerceAtLeast(0).toFloat())
 
-        val pitch = TILE_W + GAP
-        val shift = BASIS_W / 2f - TILE_W / 2f - fi * pitch
-
-        return (0 until count).map { i ->
+        // R-10: масштабы ячеек (прежняя интерполяция)
+        val scales = (0 until count).map { i ->
             val rel = abs(i - fi)
             val baseScale = when {
                 rel <= 1f -> FOCUS_SCALE + (NEIGHBOUR_SCALE - FOCUS_SCALE) * rel
                 else -> NEIGHBOUR_SCALE * 0.95f
             }
-            val scale = baseScale * tileScale
-            val w = TILE_W * scale
-            val h = TILE_H * scale
-            val cellCenter = shift + TILE_W / 2f + i * pitch
-            Placement(i, cellCenter - w / 2f, STRIPE_TOP + (TILE_H - h) / 2f, w, h, scale)
+            baseScale * tileScale
+        }
+        val widths = scales.map { TILE_W * it }
+        val heights = scales.map { TILE_H * it }
+
+        // R-10: центры по СМЕЖНЫМ парам. Шаг пары = максимум(старый pitch,
+        // полусумма ширин пары + GAP) — наложение тайлов невозможно при любом
+        // tileScale (при 1.0 пара сосед|фокус требовала 467px против шага 444).
+        val pitch = TILE_W + GAP
+        val centers = FloatArray(count)
+        if (count > 0) {
+            centers[0] = BASIS_W / 2f + (0f - fi) * pitch
+            for (i in 1 until count) {
+                val eff = maxOf(pitch, (widths[i - 1] + widths[i]) / 2f + GAP)
+                centers[i] = centers[i - 1] + eff
+            }
+            // центр фокусной ячейки (интерполяция целых сеток) возвращаем на BASIS_W/2
+            val lo = kotlin.math.floor(fi).toInt().coerceIn(0, count - 1)
+            val hi = kotlin.math.ceil(fi).toInt().coerceIn(0, count - 1)
+            val frac = fi - lo
+            val focusCenter = if (lo == hi) centers[lo]
+            else centers[lo] + (centers[hi] - centers[lo]) * frac
+            val delta = BASIS_W / 2f - focusCenter
+            for (i in centers.indices) centers[i] += delta
+        }
+
+        return (0 until count).map { i ->
+            val w = widths[i]
+            val h = heights[i]
+            Placement(i, centers[i] - w / 2f, STRIPE_TOP + (TILE_H - h) / 2f, w, h, scales[i])
         }
     }
 

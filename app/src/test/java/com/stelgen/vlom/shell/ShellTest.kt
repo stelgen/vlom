@@ -32,10 +32,16 @@ class ShellTest {
     @Test
     fun `tiles keep the stripe pitch`() {
         val p = HomeLayout.stripe(4, 1)
-        // мировые центры идут с шагом TILE_W+GAP
+        // R-10: мировой шаг пары >= TILE_W+GAP; растяжение добавляется точно
+        // под большие ширины пары с фокусом — наложение невозможно
         val c = p.map { it.x + it.width / 2f }
-        assertEquals(HomeLayout.TILE_W + HomeLayout.GAP, c[1] - c[0], 0.5f)
-        assertEquals(HomeLayout.TILE_W + HomeLayout.GAP, c[2] - c[1], 0.5f)
+        assertTrue(c[1] - c[0] >= HomeLayout.TILE_W + HomeLayout.GAP - 0.5f)
+        assertTrue(c[2] - c[1] >= HomeLayout.TILE_W + HomeLayout.GAP - 0.5f)
+        val p0 = HomeLayout.stripe(6, 0)
+        val c0 = p0.map { it.x + it.width / 2f }
+        // далёкие пары без фокуса — старый точный шаг
+        assertEquals(HomeLayout.TILE_W + HomeLayout.GAP, c0[4] - c0[3], 0.5f)
+        assertEquals(HomeLayout.TILE_W + HomeLayout.GAP, c0[5] - c0[4], 0.5f)
     }
 
     @Test

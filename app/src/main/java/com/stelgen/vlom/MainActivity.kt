@@ -15,8 +15,10 @@ import com.stelgen.vlom.shell.SharedPreferencesTileStore
 import com.stelgen.vlom.shell.TileRepository
 import com.stelgen.vlom.shell.TileSettings
 import com.stelgen.vlom.frigate.FrigateTileActivity
+import com.stelgen.vlom.media.MEDIA_PERMISSIONS
 import com.stelgen.vlom.media.MediaBrowserActivity
 import com.stelgen.vlom.ui.HomeView
+import com.stelgen.vlom.ui.MceStartupView
 import com.stelgen.vlom.ui.McmlStartView
 import com.stelgen.vlom.ui.RecoveryActivity
 import com.stelgen.vlom.ui.SettingsActivity
@@ -40,6 +42,7 @@ class MainActivity : Activity() {
     private var healthyMarked = false
     private var homeView: View? = null
     private var mcmlView: McmlStartView? = null
+    private var startupOverlay: View? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         if (BuildConfig.DEBUG) {
@@ -124,7 +127,8 @@ class MainActivity : Activity() {
             android.util.Log.w("MainActivity", "MCML page not loaded -> legacy HomeView fallback")
             HomeView(this, settings, onTile)
         }
-        setContentView(homeView)
+        setContentView(wrapWithStartup(homeView!!))
+        requestMediaPermissionsOnce()
         // успешный полноценный запуск: сброс счётчика сбоев + замер старта
         if (!healthyMarked) {
             guard.onHealthyHome()
@@ -133,6 +137,46 @@ class MainActivity : Activity() {
                 "StartupTimer",
                 "cold start (attach -> home shown): ${SystemClock.uptimeMillis() - createdAtMs} ms",
             )
+        }
+    }
+
+    /**
+     * R-10.2: оверлей стартовой анимации Vista MCE (орб + влёт тайтла)
+     * поверх home; скипается любой клавишей/тапом; звук — из McmlStartView.
+     */
+    private fun wrapWithStartup(home: View): View {
+        val root = android.widget.FrameLayout(this)
+        root.addView(home, android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+        ))
+        val overlay = MceStartupView(this) {
+            root.removeView(startupOverlay)
+            startupOverlay = null
+        }
+        startupOverlay = overlay
+        root.addView(overlay, android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+        ))
+        return root
+    }
+
+    /**
+     * R-10.5: медиа-пермишены запрашиваются на СТАРТЕ приложения (один раз),
+     * а не только при входе в медиабраузер — иначе фото/видео/музыка
+     * упираются в пустой MediaStore и выглядит как «чёрный экран».
+     */
+    private fun requestMediaPermissionsOnce() {
+        val prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+        if (prefs.getBoolean(KEY_MEDIA_PERM_ASKED, false)) return
+        prefs.edit().putBoolean(KEY_MEDIA_PERM_ASKED, true).apply()
+        val perms = MEDIA_PERMISSIONS
+        val missing = perms.filter {
+            checkSelfPermission(it) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        }
+        if (missing.isNotEmpty()) {
+            requestPermissions(missing.toTypedArray(), REQ_MEDIA_PERMS)
         }
     }
 
@@ -146,5 +190,8 @@ class MainActivity : Activity() {
 
     companion object {
         private const val REQUEST_SETTINGS = 1
+        private const val REQ_MEDIA_PERMS = 2
+        private const val PREFS_NAME = "vlom_shell"
+        private const val KEY_MEDIA_PERM_ASKED = "media_perm_asked_r10"
     }
 }

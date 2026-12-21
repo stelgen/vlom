@@ -69,15 +69,35 @@ class SoundEngine(private val context: android.content.Context) {
 
     private val ids = mutableMapOf<SoundId, Int>()
 
-    /** Загрузить все WAV; безопасно вызывать повторно. */
+    /**
+     * R-10: загрузка через реальный ФАЙЛ.
+     *
+     * Корень «полной тишины на устройстве»: type10_*.WAV.bin в APK лежат
+     * DEFLATE-сжатыми (zip compress_type=8), assets.openFd() у сжатых ассетов
+     * бросает FileNotFoundException ("probably compressed") — старый код
+     * глотал исключение, ids оставался пуст, play() молча выходил.
+     *
+     * Фикс (belt & suspenders, не зависит от упаковки APK):
+     *  1) gradle noCompress для "bin"/"wav" — ассеты STORED, openFd всегда жив;
+     *  2) рантайм: если openFd не удался — копируем поток в filesDir/snd и
+     *     грузим soundPool.load(path) — работает с ЛЮБОЙ упаковкой.
+     */
     fun loadAll() {
         if (ids.isNotEmpty()) return
         SoundId.entries.forEach { id ->
+            if (id == SoundId.ORIG_INTRO) return@forEach // интро — только MediaPlayer
             try {
-                // R-2-фикс: ORIG_* лежат не в audio/, а в mcml/ — путь уже полный
-                val path = if (id.asset.startsWith("mcml/")) id.asset else "audio/${id.asset}"
-                context.assets.openFd(path).use { afd ->
-                    ids[id] = soundPool.load(afd, 1)
+                val path = assetPath(id)
+                val fd = tryOrNull { context.assets.openFd(path) }
+                if (fd != null) {
+                    try {
+                        ids[id] = soundPool.load(fd, 1)
+                    } finally {
+                        fd.close()
+                    }
+                } else {
+                    val f = cacheFile(path)
+                    ids[id] = soundPool.load(f.absolutePath, 1)
                 }
             } catch (e: Exception) {
                 android.util.Log.w(TAG, "no sound asset ${id.asset}", e)
@@ -94,11 +114,12 @@ class SoundEngine(private val context: android.content.Context) {
      * R-8: интро-джингл старт-экрана — ТОЛЬКО MediaPlayer: у SoundPool жёсткий
      * буфер ~1МБ, а INTRO_A.WAV.bin ровно такого размера — SoundPool молча терял
      * звук (причина «звука автозапуска нет» в v0.5.0).
+     * R-10: путь — реальный файл (cacheFile), а не openFd сжатого ассета.
      */
     fun playIntro() {
         if (introPlayer != null) return // уже играет
         try {
-            val afd = context.assets.openFd(SoundId.ORIG_INTRO.asset)
+            val f = cacheFile(assetPath(SoundId.ORIG_INTRO))
             val mp = android.media.MediaPlayer()
             mp.setAudioAttributes(
                 android.media.AudioAttributes.Builder()
@@ -106,7 +127,7 @@ class SoundEngine(private val context: android.content.Context) {
                     .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC)
                     .build()
             )
-            mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+            mp.setDataSource(f.absolutePath)
             mp.setOnCompletionListener {
                 it.release()
                 introPlayer = null
@@ -118,6 +139,32 @@ class SoundEngine(private val context: android.content.Context) {
             android.util.Log.w(TAG, "intro playback failed", e)
         }
     }
+
+    /** R-10: единое правило пути ассета (mcml/...bin — полный путь, остальное — audio/). */
+    private fun assetPath(id: SoundId): String =
+        if (id.asset.startsWith("mcml/")) id.asset else "audio/${id.asset}"
+
+    /**
+     * R-10: материализовать ассет в файл. Если openFd работал (STORED) — можно
+     * грузить напрямую; если нет — копия. Кэш в filesDir/snd, один раз.
+     */
+    private fun cacheFile(assetPath: String): java.io.File {
+        val dir = java.io.File(context.filesDir, "snd").apply { mkdirs() }
+        val out = java.io.File(dir, assetPath.substringAfterLast('/'))
+        if (!out.exists() || out.length() == 0L) {
+            context.assets.open(assetPath).use { input ->
+                java.io.FileOutputStream(out).use { output -> input.copyTo(output) }
+            }
+        }
+        return out
+    }
+
+    private inline fun <T> tryOrNull(block: () -> T): T? =
+        try {
+            block()
+        } catch (e: Exception) {
+            null
+        }
 
     private var introPlayer: android.media.MediaPlayer? = null
 

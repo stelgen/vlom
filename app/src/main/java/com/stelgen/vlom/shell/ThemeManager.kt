@@ -71,6 +71,21 @@ object ThemeManager {
         prefs(context).edit().putFloat(KEY_TILE_SCALE, scale.coerceIn(0.9f, 1.1f)).apply()
     }
 
+    // ---------- R-10.4: единый фон / оттенки по разделам ----------
+
+    private const val KEY_BG_PER_SECTION = "bg_per_section"
+
+    /**
+     * R-10.4: раскрашивать ли фон под текущий раздел (true) или держать
+     * единый фон на всех экранах (false — дефолт).
+     */
+    fun bgPerSection(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_BG_PER_SECTION, false)
+
+    fun setBgPerSection(context: Context, value: Boolean) {
+        prefs(context).edit().putBoolean(KEY_BG_PER_SECTION, value).apply()
+    }
+
     /**
      * Наложить кастомный акцент на базовую палитру темы.
      * Чистая функция — тестируется в JVM без Android Context.
