@@ -1,5 +1,6 @@
 package com.stelgen.vlom.mcml
 
+import com.stelgen.vlom.shell.BuiltInTiles
 import com.stelgen.vlom.shell.HomeLayout
 import com.stelgen.vlom.shell.HomeTile
 import com.stelgen.vlom.shell.SkinCatalog
@@ -95,7 +96,8 @@ object StartMenuPageBuilder {
                 sb.append("\" left=\"0\" top=\"0\" width=\"").append(CELL_W)
                 sb.append("\" height=\"").append(CELL_H).append("\"/>\r\n")
             }
-            if (!tile.builtIn) {
+            // Frigate — builtin, но со своим лого и подписью (app-стиль тайла)
+            if (!tile.builtIn || tile.id == BuiltInTiles.FRIGATE) {
                 sb.append("<image class=\"").append(CLS_APPICON).append("\" src=\"app:")
                 sb.append(escape(tile.id))
                 sb.append("\" left=\"0\" top=\"0\" width=\"").append(CELL_W)

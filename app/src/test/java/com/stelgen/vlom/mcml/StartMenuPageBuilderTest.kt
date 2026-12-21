@@ -73,14 +73,19 @@ class StartMenuPageBuilderTest {
     }
 
     @Test
-    fun `glass-only tile emits no focus layer`() {
+    fun `frigate tile gets brand logo and label`() {
+        // R-9: Frigate — фирменный лого (app:ref) + подпись, без иконки камеры
         val frigate = visible.first { it.id == BuiltInTiles.FRIGATE }
         val doc = parse(StartMenuPageBuilder.build(listOf(frigate), "blue"))
         val tile = assertNotNull(doc.root).allChildren
             .first { it.attributes["class"] == StartMenuPageBuilder.CLS_TILE }
         assertTrue(tile.children.none { it.attributes["class"] == StartMenuPageBuilder.CLS_FOCUS })
+        assertTrue(tile.children.none { it.attributes["class"] == StartMenuPageBuilder.CLS_NOFOCUS })
         assertTrue(tile.children.any { it.attributes["class"] == StartMenuPageBuilder.CLS_GLASS })
-        assertTrue(tile.children.any { it.attributes["class"] == StartMenuPageBuilder.CLS_NOFOCUS })
+        val icon = tile.children.first { it.attributes["class"] == StartMenuPageBuilder.CLS_APPICON }
+        assertEquals("app:builtin.frigate", icon.attributes["src"])
+        val label = tile.children.first { it.attributes["class"] == StartMenuPageBuilder.CLS_LABEL }
+        assertEquals("Наблюдение", label.text)
     }
 
     @Test

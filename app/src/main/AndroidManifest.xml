@@ -4,6 +4,14 @@
     <!-- S3: сеть для Open-Meteo/гео по IP и веб-тайтлов -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- R-9: локальная медиатека (MediaStore) — API 33+ точечно, ниже — legacy -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
     <!-- Leanback не обязателен (XGIMI/Thomson) -->
     <uses-feature
         android:name="android.software.leanback"
@@ -106,6 +114,24 @@
         <!-- TASK-07: видеоплеер-заглушка (системный проигрыватель / WebView) -->
         <activity
             android:name=".media.VideoActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
+        <!-- R-9: аудио-Now Playing (плейлист из медиатеки) -->
+        <activity
+            android:name=".media.MusicPlayerActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
+        <!-- R-9: локальный видеоплеер (VideoView, MCE-бар) -->
+        <activity
+            android:name=".media.VideoPlayerActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
+        <!-- R-9: полноэкранная галерея (МедиаStore-картинки) -->
+        <activity
+            android:name=".media.GalleryActivity"
             android:exported="false"
             android:screenOrientation="landscape" />
 

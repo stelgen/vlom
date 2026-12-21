@@ -73,6 +73,9 @@
     <string name="media_hint_files">Д-pad — выбрать файл, Enter — воспроизвести (скоро)</string>
     <string name="media_no_items">Элементов не найдено</string>
     <string name="media_error_load">Ошибка загрузки: %1$s</string>
+    <string name="media_permission_denied">Нет доступа к медиатеке — разрешите чтение в настройках системы</string>
+    <string name="media_time_template">%1$s / %2$s</string>
+    <string name="video_no_playback">Не удалось воспроизвести</string>
     <string name="media_player_soon">Воспроизведение файла %1$s — скоро</string>
 
     <!-- TASK-07: видеороутинг (заглушка плеера) -->

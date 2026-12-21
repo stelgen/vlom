@@ -35,7 +35,7 @@ object SkinCatalog {
         BuiltInTiles.VIDEO to TileSkin("$QL.VIDEOS.FOCUS$PNG", "$QL.VIDEOS.NOFOCUS$PNG"),
         BuiltInTiles.SETTINGS to TileSkin("$QL.SETTINGS.FOCUS$PNG", "$QL.SETTINGS.NOFOCUS$PNG"),
         // нет собственных FOCUS-картинок в ehres — общий стеклянный фон + иконка
-        BuiltInTiles.FRIGATE to TileSkin(null, "type10_NOTIFICATIONS.TOAST.ICON.CAMERA.PNG.png"),
+        BuiltInTiles.FRIGATE to TileSkin(null, null), // R-9: лого+подпись через TileIconProvider
         BuiltInTiles.WEATHER to TileSkin(null, "$QL.EXTRAS.NOFOCUS$PNG"),
     )
 
@@ -84,7 +84,7 @@ object SkinCatalog {
             BuiltInTiles.PICTURES to TileSkin("$QL.PICTURES.FOCUS$PNG", "$QL.PICTURES.NOFOCUS$PNG"),
             BuiltInTiles.VIDEO to TileSkin("$QL.VIDEOS.FOCUS$PNG", "$QL.VIDEOS.NOFOCUS$PNG"),
             BuiltInTiles.SETTINGS to TileSkin("$QL.SETTINGS.FOCUS$PNG", "$QL.SETTINGS.NOFOCUS$PNG"),
-            BuiltInTiles.FRIGATE to TileSkin(null, "type10_NOTIFICATIONS.TOAST.ICON.CAMERA.PNG.png"),
+            BuiltInTiles.FRIGATE to TileSkin(null, null), // R-9: лого+подпись через TileIconProvider
             BuiltInTiles.WEATHER to TileSkin(null, "$QL.EXTRAS.NOFOCUS$PNG"),
         )
         registerThemeSkins("black", dllSkins)

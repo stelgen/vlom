@@ -38,6 +38,10 @@ object MceStyle {
         view.background = stretched(view.context, skins, BG)
     }
 
+    /** Живой фон (R-9 Aurora): слои ehres дрейфуют и светятся; фолбэк — статический BG. */
+    fun aurora(view: View): AuroraBackground =
+        AuroraBackground(view.context, ThemeManager.current(view.context).id).also { view.background = it }
+
     /**
      * Стеклянная кнопка/строка: в фокусе — стеклянный акцент GLASSY.BUTTON.FOCUS,
      * в покое — Dormant-стрип (или прозрачный для строк списка, как в MCE).

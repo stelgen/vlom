@@ -45,7 +45,7 @@ class TileIconProvider(private val context: Context) {
             BuiltInTiles.MUSIC to "type10_STARTMENU.QUICKLINK.MUSIC.NOFOCUS.PNG.png",
             BuiltInTiles.PICTURES to "type10_STARTMENU.QUICKLINK.PICTURES.NOFOCUS.PNG.png",
             BuiltInTiles.VIDEO to "type10_STARTMENU.QUICKLINK.VIDEOS.NOFOCUS.PNG.png",
-            BuiltInTiles.FRIGATE to "type10_NOTIFICATIONS.TOAST.ICON.CAMERA.PNG.png",
+            BuiltInTiles.FRIGATE to "frigate_logo.png", // R-9: фирменный лого Frigate (bird)
             BuiltInTiles.WEATHER to "type10_STARTMENU.QUICKLINK.EXTRAS.NOFOCUS.PNG.png",
             BuiltInTiles.SETTINGS to "type10_STARTMENU.QUICKLINK.SETTINGS.NOFOCUS.PNG.png",
         )

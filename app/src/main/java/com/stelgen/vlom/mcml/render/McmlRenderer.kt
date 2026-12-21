@@ -82,12 +82,13 @@ class McmlRenderer(
         entry: EntryAnim? = null,
         assets: AssetResolver? = null,
         fonts: Fonts? = null,
+        withBackdrop: Boolean = true,
     ) {
         val factor = scale.factor(screenWidth, screenHeight)
         val dx = scale.offsetX(screenWidth, factor).toFloat()
         val dy = scale.offsetY(screenHeight, factor).toFloat()
 
-        drawBackdrop(canvas, screenWidth, screenHeight)
+        if (withBackdrop) drawBackdrop(canvas, screenWidth, screenHeight)
         canvas.save()
         if (transition != null) {
             canvas.translate(transition.offset * scale.basisWidth * factor, 0f)
@@ -98,7 +99,8 @@ class McmlRenderer(
         canvas.translate(dx, dy)
         canvas.scale(factor, factor)
         val placements = stripe?.let { HomeLayout.stripe(it.count, it.focus, it.tileScale) }
-        Drawer(canvas, factor, focusedId, entry, placements, assets, fonts).node(root, 0, 0)
+        Drawer(canvas, factor, focusedId, entry, placements, assets, fonts, skipHomeBackground = !withBackdrop)
+            .node(root, 0, 0)
         canvas.restore()
     }
 
@@ -119,10 +121,13 @@ class McmlRenderer(
         val placements: List<HomeLayout.Placement>?,
         val assets: AssetResolver?,
         val fonts: Fonts?,
+        val skipHomeBackground: Boolean = false,
     ) {
         val now = System.currentTimeMillis()
 
         fun node(n: RenderNode, parentX: Int, parentY: Int) {
+            // R-9: живой фон рисует AuroraBackground (View.background) — узел фона пропускаем
+            if (skipHomeBackground && n.cls == StartMenuPageBuilder.CLS_BACKGROUND) return
             // R-4: тайл старт-меню — живая раскладка + композит + каскад
             if (n is RenderNode.Panel && n.cls == StartMenuPageBuilder.CLS_TILE &&
                 placements != null

@@ -12,6 +12,8 @@ data class MediaEntry(
     val type: MediaType,
     val path: String,
     val size: Long? = null,
+    val meta: String? = null,          // R-9: "исполнитель · альбом" (музыка)
+    val durationMs: Long? = null,      // R-9: длительность (музыка/видео)
 )
 
 data class MediaCategory(

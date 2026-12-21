@@ -1,50 +1,60 @@
 package com.stelgen.vlom.media
 
+import android.Manifest
 import android.app.Activity
 import android.content.Intent
-import android.graphics.Canvas
-import android.graphics.Paint
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
-import android.view.KeyEvent
+import android.os.Environment
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
+import android.widget.BaseAdapter
+import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.ListView
 import android.widget.TextView
 import com.stelgen.vlom.R
-import com.stelgen.vlom.shell.ThemeManager
 import com.stelgen.vlom.sound.SoundEngine
 import com.stelgen.vlom.sound.SoundMap
 import com.stelgen.vlom.ui.FontLoader
+import com.stelgen.vlom.ui.MceStyle
 
 /**
- * TASK-06: браузер медиаконтента в стиле MCE (локальная заглушка, MediaStore).
- * Список с D-pad фокусом, навигация по категориям и файлам, кнопка Назад — возврат.
- * Ошибки — мягкий экран, без крашей. Плеер — заглушка (TASK-07).
+ * TASK-06 + R-9: браузер медиатеки в стиле MCE Vista — фон Aurora (слои ehres),
+ * стеклянные строки (MceStyle), фокус-звуки SoundEngine. Источник: MediaStore
+ * (локальная медиатека — после гранта разрешений) либо SMB.
+ *
+ * Разрешения (R-9): API 33+ — READ_MEDIA_AUDIO/VIDEO/IMAGES, ниже —
+ * READ_EXTERNAL_STORAGE. Без гранта — мягкий экран с подсказкой.
+ * Плееры: Музыка -> [MusicPlayerActivity] (плейлист), Видео (локальный файл) ->
+ * [VideoPlayerActivity], Картинки -> [GalleryActivity]; SMB — легаси VideoActivity.
  */
 class MediaBrowserActivity : Activity() {
 
     private lateinit var mediaSource: MediaSource
     private var navStack: List<String> = emptyList()
     private var entries: List<MediaEntry> = emptyList()
-    private var focusedIndex = 0
-    private val handler = Handler(Looper.getMainLooper())
+    private var pendingRefreshAfterGrant = false
     private val sounds = SoundEngine(this)
 
-    private lateinit var root: LinearLayout
+    private lateinit var root: FrameLayout
     private lateinit var titleView: TextView
-    private lateinit var listView: MediaListView
+    private lateinit var listView: ListView
     private lateinit var hintView: TextView
+    private lateinit var adapter: RowsAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val smbSpec = SmbConfigStore.from(this).toSpec()
         mediaSource = if (smbSpec != null) SmbMediaSource(smbSpec)
         else LocalMediaSource(contentResolver, resources)
-        setContentView(buildUi())
+        buildUi()
         sounds.loadAll()
         sounds.play(SoundMap.UiEvent.PAGE_ENTER)
+        requestMediaPermissions()
         refresh()
     }
 
@@ -53,59 +63,133 @@ class MediaBrowserActivity : Activity() {
         super.onDestroy()
     }
 
-    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        when (keyCode) {
-            KeyEvent.KEYCODE_DPAD_UP -> { moveFocus(-1); return true }
-            KeyEvent.KEYCODE_DPAD_DOWN -> { moveFocus(1); return true }
-            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
-                selectFocused(); return true
-            }
-            KeyEvent.KEYCODE_BACK -> { goBack(); return true }
+    override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent): Boolean {
+        if (keyCode == android.view.KeyEvent.KEYCODE_BACK) {
+            goBack()
+            return true
         }
         return super.onKeyDown(keyCode, event)
     }
 
-    private fun buildUi(): View {
-        root = LinearLayout(this).apply {
+    private fun buildUi() {
+        root = FrameLayout(this).apply { background = MceStyle.aurora(this) }
+
+        val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(ThemeManager.palette(this@MediaBrowserActivity).backgroundBottom)
+            setPadding(px(56), px(28), px(56), px(24))
         }
+        root.addView(column)
 
         titleView = TextView(this).apply {
-            textSize = 32f
+            textSize = 26f
             setTextColor(0xFFFFFFFF.toInt())
             typeface = FontLoader.get(this@MediaBrowserActivity, FontLoader.Style.SEMIBOLD)
-            setPadding(px(24f), px(24f), px(24f), px(24f))
+            setPadding(0, 0, 0, px(16))
         }
-        root.addView(titleView)
+        column.addView(titleView)
 
-        listView = MediaListView(this)
-        root.addView(listView, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        adapter = RowsAdapter()
+        listView = ListView(this).apply {
+            adapter = adapter
+            setDivider(null)
+            selector = null
+            setPadding(0, 0, 0, 0)
+        }
+        column.addView(
+            listView,
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
+            )
+        )
 
         hintView = TextView(this).apply {
-            textSize = 18f
-            setTextColor(0xFFB0B0B0.toInt())
-            setPadding(px(24f), 0, px(24f), px(24f))
+            textSize = 15f
+            setTextColor(MceStyle.TEXT_DORMANT)
+            setPadding(0, px(10), 0, 0)
         }
-        root.addView(hintView)
+        column.addView(hintView)
 
-        return root
+        setContentView(root)
+    }
+
+    /** R-9: грант чтения медиа — иначе MediaStore пуст (локальная медиатека). */
+    private fun requestMediaPermissions() {
+        val needed = mediaPermissions()
+        if (needed.isEmpty()) return
+        val denied = needed.filter {
+            checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
+        }
+        if (denied.isEmpty()) return
+        pendingRefreshAfterGrant = true
+        requestPermissions(denied.toTypedArray(), REQ_MEDIA)
+    }
+
+    private fun mediaPermissions(): List<String> =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            listOf(
+                Manifest.permission.READ_MEDIA_AUDIO,
+                Manifest.permission.READ_MEDIA_VIDEO,
+                Manifest.permission.READ_MEDIA_IMAGES,
+            )
+        } else {
+            listOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+        }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQ_MEDIA) return
+        if (grantResults.all { it == PackageManager.PERMISSION_GRANTED } && pendingRefreshAfterGrant) {
+            pendingRefreshAfterGrant = false
+            refresh()
+        } else if (grantResults.any { it != PackageManager.PERMISSION_GRANTED }) {
+            hintView.text = getString(R.string.media_permission_denied)
+            hintView.setTextColor(0xFFFFB555.toInt())
+        }
+    }
+
+    private inner class RowsAdapter : BaseAdapter() {
+        override fun getCount(): Int = entries.size
+        override fun getItem(position: Int): MediaEntry = entries[position]
+        override fun getItemId(position: Int): Long = position.toLong()
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val entry = getItem(position)
+            val row = convertView as? TextView ?: TextView(this@MediaBrowserActivity).apply {
+                isFocusable = true
+                isFocusableInTouchMode = true
+                minHeight = px(62)
+                MceStyle.listRow(this, MceStyle.skins(this@MediaBrowserActivity))
+                setOnFocusChangeListener { _, hasFocus ->
+                    if (hasFocus) sounds.play(SoundMap.UiEvent.FOCUS_CHANGED)
+                }
+            }
+            row.setOnClickListener { select(position) }
+            val label = if (entry.type == MediaType.FOLDER) {
+                entry.name
+            } else {
+                val bits = listOfNotNull(
+                    entry.meta, MediaLibrary.formatSize(entry.size).takeIf { it.isNotEmpty() },
+                ).joinToString(" · ")
+                "${MediaLibrary.stripExtension(entry.name)}" +
+                    (if (bits.isNotEmpty()) "  ·  $bits" else "") +
+                    (entry.durationMs?.takeIf { it > 0 }?.let { "  ·  ${MediaLibrary.formatDuration(it)}" } ?: "")
+            }
+            row.text = label
+            row.setTextColor(if (entry.type == MediaType.FOLDER) 0xFFFFFFFF.toInt() else MceStyle.TEXT_DORMANT)
+            MceStyle.styleGlass(row, MceStyle.skins(this@MediaBrowserActivity), dormantStrip = false)
+            return row
+        }
     }
 
     private fun refresh() {
         val currentPath = if (navStack.isEmpty()) null else MediaNavigator.encodePath(navStack)
-        try {
-            val list = mediaSource.list(currentPath)
-            entries = MediaNavigator.sortEntries(list)
+        entries = try {
+            MediaNavigator.sortEntries(mediaSource.list(currentPath))
         } catch (e: Exception) {
-            entries = emptyList()
-            showError(getString(R.string.media_error_load, e.message))
-            return
+            emptyList()
         }
-        focusedIndex = if (entries.isNotEmpty() && focusedIndex >= entries.size) entries.lastIndex else 0
         updateTitle()
-        listView.setEntries(entries, focusedIndex)
+        adapter.notifyDataSetChanged()
         updateHint()
     }
 
@@ -120,30 +204,85 @@ class MediaBrowserActivity : Activity() {
     }
 
     private fun updateHint() {
-        hintView.text = if (entries.isEmpty()) {
-            getString(R.string.media_no_items)
-        } else if (navStack.isEmpty()) {
-            getString(R.string.media_hint_categories)
-        } else {
-            getString(R.string.media_hint_files)
+        hintView.text = when {
+            navStack.isEmpty() -> getString(R.string.media_hint_categories)
+            entries.isEmpty() -> getString(R.string.media_no_items)
+            else -> getString(R.string.media_hint_files)
         }
     }
 
-    private fun selectFocused() {
-        val entry = entries.getOrNull(focusedIndex) ?: return
+    private fun select(position: Int) {
+        val entry = entries.getOrNull(position) ?: return
         when (entry.type) {
             MediaType.FOLDER -> {
                 navStack = MediaNavigator.push(navStack, entry.path)
-                focusedIndex = 0
+                sounds.play(SoundMap.UiEvent.PAGE_ENTER)
                 refresh()
             }
-            MediaType.FILE -> {
-                val intent = Intent(this, VideoActivity::class.java).apply {
-                    putExtra(VideoActivity.EXTRA_URL, entry.path)
-                }
-                startActivity(intent)
-            }
+            MediaType.FILE -> selectFile(position, entry)
         }
+    }
+
+    private fun selectFile(position: Int, entry: MediaEntry) {
+        val category = MediaNavigator.findCategory(navStack, mediaSource.categories)?.id ?: return
+        when (category) {
+            "music" -> openMusic(position)
+            "pictures" -> openGallery(position)
+            "video" -> if (entry.path.startsWith("/") || entry.path.startsWith("file:")) {
+                openLocalVideo(entry)
+            } else openLegacyVideo(entry) // SMB: легаси-роут (системный плеер/WebView)
+        }
+    }
+
+    private fun openMusic(position: Int) {
+        val files = entries.filter { it.type == MediaType.FILE }
+        val current = entries.getOrNull(position) ?: return
+        val tracks = files.map {
+            MediaLibrary.Track(
+                name = MediaLibrary.stripExtension(it.name),
+                path = it.path,
+                subtitle = it.meta,
+                durationMs = it.durationMs,
+            )
+        }
+        if (tracks.isEmpty()) return
+        val index = tracks.indexOfFirst { it.path == current.path }.coerceAtLeast(0)
+        sounds.play(SoundMap.UiEvent.BUTTON_CLICK)
+        startActivity(
+            Intent(this, MusicPlayerActivity::class.java)
+                .putExtra(MusicPlayerActivity.EXTRA_PLAYLIST, MediaLibrary.encodePlaylist(tracks))
+                .putExtra(MusicPlayerActivity.EXTRA_INDEX, index)
+        )
+    }
+
+    private fun openGallery(position: Int) {
+        val images = entries.filter { it.type == MediaType.FILE }
+        val current = entries.getOrNull(position) ?: return
+        if (images.isEmpty()) return
+        val index = images.indexOfFirst { it.path == current.path }.coerceAtLeast(0)
+        sounds.play(SoundMap.UiEvent.BUTTON_CLICK)
+        startActivity(
+            Intent(this, GalleryActivity::class.java)
+                .putExtra(GalleryActivity.EXTRA_PATHS, images.map { it.path }.toTypedArray())
+                .putExtra(GalleryActivity.EXTRA_INDEX, index)
+        )
+    }
+
+    private fun openLocalVideo(entry: MediaEntry) {
+        sounds.play(SoundMap.UiEvent.BUTTON_CLICK)
+        startActivity(
+            Intent(this, VideoPlayerActivity::class.java)
+                .putExtra(VideoPlayerActivity.EXTRA_PATH, entry.path)
+                .putExtra(VideoPlayerActivity.EXTRA_TITLE, MediaLibrary.stripExtension(entry.name))
+        )
+    }
+
+    private fun openLegacyVideo(entry: MediaEntry) {
+        startActivity(
+            Intent(this, VideoActivity::class.java).apply {
+                putExtra(VideoActivity.EXTRA_URL, entry.path)
+            }
+        )
     }
 
     private fun goBack() {
@@ -152,84 +291,14 @@ class MediaBrowserActivity : Activity() {
             finish()
         } else {
             navStack = MediaNavigator.pop(navStack)
-            focusedIndex = 0
+            sounds.play(SoundMap.UiEvent.PAGE_ENTER)
             refresh()
         }
     }
 
-    private fun moveFocus(delta: Int) {
-        if (entries.isEmpty()) return
-        var next = focusedIndex + delta
-        while (next < 0) next += entries.size
-        while (next >= entries.size) next -= entries.size
-        focusedIndex = next
-        listView.setFocusedIndex(focusedIndex)
-    }
+    private fun px(dp: Int): Int = (dp * resources.displayMetrics.density).toInt()
 
-    private fun showMessage(message: String) {
-        hintView.text = message
-        hintView.setTextColor(0xFF4A90E2.toInt())
-        handler.postDelayed({ hintView.setTextColor(0xFFB0B0B0.toInt()); updateHint() }, 3000)
-    }
-
-    private fun showError(message: String) {
-        hintView.text = message
-        hintView.setTextColor(0xFFFF5555.toInt())
-    }
-
-    private fun px(dp: Float): Int = (dp * resources.displayMetrics.density).toInt()
-
-    /** Список записей с подсветкой фокуса. */
-    private class MediaListView(context: android.content.Context) : android.view.View(context) {
-
-        private var entries: List<MediaEntry> = emptyList()
-        private var focusedIndex = 0
-        private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            textSize = 24f
-            color = 0xFFFFFFFF.toInt()
-        }
-        private val focusedPaint = Paint().apply {
-            color = 0xFF4A90E2.toInt()
-            style = Paint.Style.STROKE
-            strokeWidth = 4f
-        }
-        private val itemHeight = 56f
-
-        init {
-            setFocusable(true)
-            setFocusableInTouchMode(true)
-        }
-
-        fun setEntries(entries: List<MediaEntry>, focusedIndex: Int) {
-            this.entries = entries
-            this.focusedIndex = focusedIndex.coerceIn(0, entries.lastIndex.tryCoerce(0))
-            invalidate()
-        }
-
-        fun setFocusedIndex(index: Int) {
-            focusedIndex = index
-            invalidate()
-        }
-
-        override fun onDraw(canvas: android.graphics.Canvas) {
-            canvas.drawColor(0xFF1A1A1A.toInt())
-            var y = 40f
-            val w = width
-            for ((i, entry) in entries.withIndex()) {
-                val focused = i == focusedIndex
-                if (focused) {
-                    canvas.drawRect(0f, y - 8f, w.toFloat(), y + itemHeight + 8f, focusedPaint)
-                }
-                val typePrefix = if (entry.type == MediaType.FOLDER) "[Папка] " else "[Файл] "
-                val sizeText = entry.size?.let { " (${it / 1024} КБ)" } ?: ""
-                paint.color = if (focused) 0xFFFFFFFF.toInt() else 0xFFB0B0B0.toInt()
-                canvas.drawText("$typePrefix${entry.name}$sizeText", 24f, y + 20f, paint)
-                y += itemHeight
-            }
-        }
-
-        private companion object {
-            fun Int.tryCoerce(default: Int): Int = if (this < 0) default else this
-        }
+    private companion object {
+        const val REQ_MEDIA = 701
     }
 }

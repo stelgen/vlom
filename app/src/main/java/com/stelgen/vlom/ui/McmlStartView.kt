@@ -2,6 +2,7 @@ package com.stelgen.vlom.ui
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.util.Log
@@ -86,6 +87,7 @@ class McmlStartView(
     init {
         isFocusable = true
         isFocusableInTouchMode = true
+        background = MceStyle.aurora(this) // R-9: живой вистовый фон вместо статического градиента
         sounds.loadAll()
         loadPage()
     }
@@ -271,8 +273,38 @@ class McmlStartView(
             entry = entry,
             assets = assets,
             fonts = McmlRenderer.Fonts(font, fontTitle),
+            withBackdrop = false,
         )
+
+        // R-9: плавная подпись фокусного тайла снизу (Vista): гаснет при движении,
+        // выезжает на месте (как надписи экранов MCE, анимированные переводом)
+        drawFocusedLabel(canvas, w, h, focusCurrent)
+
         if (exitTile != null) postInvalidateOnAnimation()
+    }
+
+    private fun drawFocusedLabel(canvas: Canvas, w: Int, h: Int, focusCurrent: Float) {
+        if (exitTile != null) return // уход со страницы — подпись уходит со страницей
+        val settled = 1f - kotlin.math.abs(focusCurrent - kotlin.math.round(focusCurrent))
+        // 0 — движение между тайлами, 1 — фокус на месте
+        val appear = (settled * 2f - 1f).coerceIn(0f, 1f) // старт гашения с половины пути
+        val eased = 1f - (1f - appear) * (1f - appear)
+        val tile = visible.getOrNull(kotlin.math.round(focusCurrent).toInt()) ?: return
+        val factor = scale.factor(w, h)
+        val textPx = 30f * factor
+        labelPaint.textSize = textPx
+        labelPaint.typeface = fontTitle
+        labelPaint.alpha = (255f * eased).toInt().coerceIn(0, 255)
+        val labelX = w / 2f
+        val labelY = h - 56f * factor + (1f - eased) * 12f * factor
+        canvas.drawText(tile.label, labelX, labelY, labelPaint)
+        if (eased < 1f) postInvalidateOnAnimation()
+    }
+
+    private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = 0xFFFFFFFF.toInt()
+        textAlign = Paint.Align.CENTER
+        setShadowLayer(6f, 0f, 2f, 0x99000000)
     }
 
     companion object {
