@@ -9,3 +9,4 @@ captures/
 *.hprof
 .jjconflict*
 .serena/
+.kotlin/
