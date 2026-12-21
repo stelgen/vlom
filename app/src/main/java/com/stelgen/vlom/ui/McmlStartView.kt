@@ -90,6 +90,10 @@ class McmlStartView(
         loadPage()
     }
 
+    /** Страница MCML собралась и готова к рендеру (иначе чёрный экран — хост обязан упасть на фолбэк). */
+    var isLoaded: Boolean = false
+        private set
+
     /** Сборка MCML-страницы старт-меню из настроек и разбор её движком. */
     private fun loadPage() {
         try {
@@ -97,6 +101,7 @@ class McmlStartView(
             val doc = McmlParser.parse("vlom:STARTMENU", xml.byteInputStream())
             root = doc.root?.let { RenderNodeBuilder.build(it) }
             focusModel = root?.let { FocusModel(it, StartMenuPageBuilder.tileId(0)) }
+            isLoaded = root != null
         } catch (e: Exception) {
             Log.w(TAG, "start page build/parse failed", e)
         }

@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
 import android.os.StrictMode
+import android.view.View
 import com.stelgen.vlom.shell.AppRepository
 import com.stelgen.vlom.shell.BuiltInTiles
 import com.stelgen.vlom.shell.CrashGuard
@@ -15,6 +16,7 @@ import com.stelgen.vlom.shell.TileRepository
 import com.stelgen.vlom.shell.TileSettings
 import com.stelgen.vlom.frigate.FrigateTileActivity
 import com.stelgen.vlom.media.MediaBrowserActivity
+import com.stelgen.vlom.ui.HomeView
 import com.stelgen.vlom.ui.McmlStartView
 import com.stelgen.vlom.ui.RecoveryActivity
 import com.stelgen.vlom.ui.SettingsActivity
@@ -26,13 +28,18 @@ import com.stelgen.vlom.ui.WeatherActivity
  * S5.2: CrashGuard — счётчик падений; 2+ подряд -> RecoveryActivity
  * (запуск стокового лаунчера / сброс настроек), пользователь не заперт.
  * S5.1: замер холодного старта (attach -> первый кадр home) в логкат.
+ *
+ * v0.7.1 (black-screen hotfix): если MCML-движок не смог собрать страницу
+ * (parse/build упал на платформе), showHome откатывается на легаси
+ * [HomeView] — чёрный экран невозможен по построению.
  */
 class MainActivity : Activity() {
 
     private var createdAtMs = 0L
     private var lastSettingsJson: String? = null
     private var healthyMarked = false
-    private var homeView: McmlStartView? = null
+    private var homeView: View? = null
+    private var mcmlView: McmlStartView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         if (BuildConfig.DEBUG) {
@@ -86,24 +93,37 @@ class MainActivity : Activity() {
     private fun showHome(guard: CrashGuard) {
         val settings = loadSettings()
         lastSettingsJson = TileSettingsCodecJson(settings)
-        homeView = McmlStartView(this, settings) { tile ->
+
+        // Роутинг активаций тайлов — общий для MCML-движка и легаси-вью.
+        val onTile: (com.stelgen.vlom.shell.HomeTile) -> Unit = { tile ->
             when (tile.id) {
                 BuiltInTiles.SETTINGS ->
-                        startActivityForResult(
-                            Intent(this, SettingsActivity::class.java), REQUEST_SETTINGS,
-                        )
-                    BuiltInTiles.FRIGATE ->
-                        startActivity(Intent(this, FrigateTileActivity::class.java))
-                    BuiltInTiles.WEATHER ->
-                        startActivity(Intent(this, WeatherActivity::class.java))
-                    BuiltInTiles.MUSIC,
-                    BuiltInTiles.VIDEO,
-                    BuiltInTiles.PICTURES ->
-                        startActivity(Intent(this, MediaBrowserActivity::class.java))
-                    // Музыка/Картинки/Видео — внутренние экраны (медиабраузер, backlog v2)
-                    else -> android.util.Log.i("MainActivity", "builtin tile: ${tile.id}")
-                }
+                    startActivityForResult(
+                        Intent(this, SettingsActivity::class.java), REQUEST_SETTINGS,
+                    )
+                BuiltInTiles.FRIGATE ->
+                    startActivity(Intent(this, FrigateTileActivity::class.java))
+                BuiltInTiles.WEATHER ->
+                    startActivity(Intent(this, WeatherActivity::class.java))
+                BuiltInTiles.MUSIC,
+                BuiltInTiles.VIDEO,
+                BuiltInTiles.PICTURES ->
+                    startActivity(Intent(this, MediaBrowserActivity::class.java))
+                // Музыка/Картинки/Видео — внутренние экраны (медиабраузер, backlog v2)
+                else -> android.util.Log.i("MainActivity", "builtin tile: ${tile.id}")
             }
+        }
+
+        val mcml = McmlStartView(this, settings, onTile)
+        mcmlView = mcml
+        homeView = if (mcml.isLoaded) {
+            mcml
+        } else {
+            // MCML-движок не собрал страницу (парсер/билдер на платформе) —
+            // гарантированный фолбэк на легаси-вью вместо чёрного экрана.
+            android.util.Log.w("MainActivity", "MCML page not loaded -> legacy HomeView fallback")
+            HomeView(this, settings, onTile)
+        }
         setContentView(homeView)
         // успешный полноценный запуск: сброс счётчика сбоев + замер старта
         if (!healthyMarked) {
@@ -117,7 +137,7 @@ class MainActivity : Activity() {
     }
 
     override fun onBackPressed() {
-        homeView?.playPageLeave()
+        mcmlView?.playPageLeave()
         super.onBackPressed()
     }
 

@@ -11,6 +11,12 @@ import javax.xml.parsers.DocumentBuilderFactory
  * Выбор javax DOM (а не XmlPullParser): работает и на JVM (unit-тесты), и на
  * Android без внешних зависимостей; 470 файлов небольшого размера — DOM ок.
  *
+ * ВАЖНО (v0.7.1): фичи Xerces ("http://apache.org/xml/features/...") ставим
+ * ТОЛЬКО через guarded try/catch — платформенный DOM-парсер Android
+ * (org.apache.harmony.xml) их не поддерживает и кидает
+ * ParserConfigurationException. Раньше это молча валило загрузку страницы →
+ * чёрный экран на устройстве при зелёных JVM-тестах.
+ *
  * Особенности реальных страниц (проверено на blue-full):
  *  - префиксы произвольные (sb:, me:, ...) — важен URI namespace, не префикс;
  *  - корневые страницы <uidescription ...><backgroundpage url="..."/> ...;
@@ -19,11 +25,20 @@ import javax.xml.parsers.DocumentBuilderFactory
  */
 object McmlParser {
 
+    private const val FEATURE_DISALLOW_DOCTYPE = "http://apache.org/xml/features/disallow-doctype-decl"
+
     fun newDocumentBuilderFactory(): DocumentBuilderFactory =
         DocumentBuilderFactory.newInstance().apply {
             isNamespaceAware = true
-            // XXE-защита: MCML — наши собственные assets, но канон безопасности — выключить всегда
-            setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
+            // XXE-защита: MCML — наши собственные assets, но канон безопасности —
+            // выключить всегда. На Android фича не поддерживается — живём без неё
+            // (external DTD-парсинг платформенным парсером не включается).
+            try {
+                setFeature(FEATURE_DISALLOW_DOCTYPE, true)
+            } catch (e: Exception) {
+                // Android: ParserConfigurationException / SAXNotRecognizedException.
+                // JVM (тесты): фича поддерживается — доступна.
+            }
             isExpandEntityReferences = false
         }
 

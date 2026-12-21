@@ -2,7 +2,6 @@ package com.stelgen.vlom.ui
 
 import android.app.Activity
 import android.os.Bundle
-import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
@@ -12,45 +11,56 @@ import android.widget.TextView
 import com.stelgen.vlom.R
 import com.stelgen.vlom.shell.AppRepository
 import com.stelgen.vlom.shell.SharedPreferencesTileStore
+import com.stelgen.vlom.shell.SkinBitmaps
 import com.stelgen.vlom.shell.TileRepository
 import com.stelgen.vlom.shell.TileSettings
 
 /**
  * S2.2 (T3): добавление приложения отдельным тайтлом — список установленных
  * APK (кроме системных), клик = добавить тайтл с автоиконкой.
+ *
+ * v0.7.1 (R-4 Visual): скин-фон COMMON.BACKGROUND, строки со стеклянным
+ * фокусом, кнопка «Добавить сайт» — как в MCE Vista.
  */
 class AddAppActivity : Activity() {
+
+    private lateinit var skins: SkinBitmaps
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         val store = SharedPreferencesTileStore(this)
         val apps = AppRepository(this).launchableApps()
+        skins = MceStyle.skins(this)
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(0xFF06142E.toInt())
-            setPadding(px(48), px(36), px(48), px(36))
+            setPadding(px(56), px(32), px(56), px(32))
         }
+        MceStyle.applyBackground(root, skins)
 
-        val title = TextView(this).apply {
+        root.addView(TextView(this).apply {
             text = "Добавить приложение"
-            textSize = 32f
+            textSize = 26f
             setTextColor(0xFFFFFFFF.toInt())
             typeface = FontLoader.get(context, FontLoader.Style.SEMIBOLD)
-            setPadding(0, 0, 0, px(24))
-        }
-        root.addView(title)
+            setPadding(0, 0, 0, px(20))
+        })
 
         val addSite = TextView(this).apply {
             text = getString(R.string.add_site)
-            textSize = 22f
-            setTextColor(0xFF5B8FD9.toInt())
-            typeface = FontLoader.get(context, FontLoader.Style.SEMIBOLD)
-            setPadding(0, 0, 0, px(16))
+            isFocusable = true
+            isFocusableInTouchMode = true
+            minHeight = px(52)
+            MceStyle.button(this, skins)
             setOnClickListener { promptSite() }
         }
-        root.addView(addSite)
+        root.addView(
+            addSite,
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = px(10) }
+        )
 
         val listView = ListView(this)
         listView.adapter = object : BaseAdapter() {
@@ -61,17 +71,14 @@ class AddAppActivity : Activity() {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val app = getItem(position)
                 val row = convertView as? TextView ?: TextView(this@AddAppActivity).apply {
-                    textSize = 22f
-                    typeface = FontLoader.get(context)
-                    gravity = Gravity.CENTER_VERTICAL
-                    minHeight = px(72)
-                    setPadding(px(16), 0, px(16), 0)
+                    isFocusable = true
+                    isFocusableInTouchMode = true
+                    minHeight = px(64)
+                    MceStyle.listRow(this, skins)
+                    setOnClickListener { addApp(app) }
                 }
                 row.text = app.label
-                row.setTextColor(0xFFFFFFFF.toInt())
-                row.setOnClickListener {
-                    addApp(app)
-                }
+                MceStyle.styleGlass(row, skins, dormantStrip = false)
                 return row
             }
         }
