@@ -11,8 +11,8 @@ android {
         applicationId = "com.stelgen.vlom"
         minSdk = 28          // Android 9.0 (REQ-001 P2)
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.9.0"
+        versionCode = 10
+        versionName = "0.9.1"
         // REQ-001 P3: universal APK = arm32 + arm64 в одном APK
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")
@@ -56,7 +56,7 @@ tasks.register("renameReleaseApk") {
     dependsOn("assembleRelease")
     val outDir = file("build/outputs/apk/release")
     doLast {
-        val finalName = "VLOM-launcher-v0.9.0.apk"
+        val finalName = "VLOM-launcher-v0.9.1.apk"
         outDir.listFiles()?.filter { it.name.endsWith(".apk") }?.forEach { f ->
             if (f.name != finalName) {
                 val target = outDir.resolve(finalName)

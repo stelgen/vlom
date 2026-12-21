@@ -5,6 +5,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.LinearGradient
+import android.graphics.RadialGradient
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.PorterDuff
@@ -80,27 +81,43 @@ class AuroraBackground(
         }
         if (w <= 0 || h <= 0) return
 
-        // 1. База: оригинальный градиент — R-10.3 cover-fit под ЛЮБОЕ соотношение
-        // (масштаб max(w/bw, h/bh), центр в экране — без искажения и без чёрных полос)
+        // 1. R-11.3 БАЗА: процедурный градиент Vista MCE, строится ОТ ТЕКУЩИХ
+        // границ на каждом кадре — фон по-настоящему универсален (любое
+        // соотношение/разрешение без «приклеивания» к формату скина).
+        // Сверху — бирюзовое свечение (Aero), снизу — глубокий синий.
+        paint.shader = LinearGradient(
+            0f, 0f, 0f, h.toFloat(),
+            intArrayOf(
+                0xFF16345F.toInt(),
+                0xFF0B2144.toInt(),
+                0xFF05122A.toInt(),
+                0xFF02060F.toInt(),
+            ),
+            floatArrayOf(0f, 0.42f, 0.78f, 1f),
+            Shader.TileMode.CLAMP,
+        )
+        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
+        paint.shader = RadialGradient(
+            w * 0.22f, -h * 0.12f, h * 0.85f,
+            0x3F2FA8C4.toInt(), 0x002FA8C4, Shader.TileMode.CLAMP,
+        )
+        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
+        paint.shader = RadialGradient(
+            w * 0.86f, h * 1.08f, h * 0.7f,
+            0x2E1F7A5C.toInt(), 0x001F7A5C, Shader.TileMode.CLAMP,
+        )
+        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
+        paint.shader = null
+        // Skin-градиент больше не база — очень мягкий мист поверх (преемственность
+        // с оригиналом), тоже cover-fit
         gradBase?.let {
             matrix.reset()
-            val scale = maxOf(
-                w / it.width.toFloat(),
-                h / it.height.toFloat(),
-            )
+            val scale = maxOf(w / it.width.toFloat(), h / it.height.toFloat())
             matrix.setScale(scale, scale)
-            matrix.postTranslate(
-                (w - it.width * scale) / 2f,
-                (h - it.height * scale) / 2f,
-            )
+            matrix.postTranslate((w - it.width * scale) / 2f, (h - it.height * scale) / 2f)
+            paint.alpha = 26
             canvas.drawBitmap(it, matrix, paint)
-        } ?: run {
-            paint.shader = LinearGradient(
-                0f, 0f, 0f, h.toFloat(),
-                0xFF0B3D91.toInt(), 0xFF06142E.toInt(), Shader.TileMode.CLAMP,
-            )
-            canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
-            paint.shader = null
+            paint.alpha = 255
         }
 
         // 2. Северное сияние: ленты в SCREEN, бесшовный marquee-дрейф + пульс альфы
@@ -166,10 +183,12 @@ class AuroraBackground(
         val frac = (t + phase) % 1f
         val x0 = -bw + frac * bw
         paint.alpha = breatheAlpha(baseAlpha, breathe, t, phase)
+        // R-11.3 FIX: копии на x0 и x0 + bw (раньше k * -bw — при frac < 1/bwFrac
+        // правая часть экрана оставалась без слоя: фон «мигал»/выглядел приклеенным)
         for (k in 0..1) {
             matrix.reset()
             matrix.setScale(bw / bmp.width, bh / bmp.height)
-            matrix.postTranslate(x0 + k * -bw, h * yFrac)
+            matrix.postTranslate(x0 + k * bw, h * yFrac)
             canvas.drawBitmap(bmp, matrix, paint)
         }
     }

@@ -151,7 +151,12 @@ class SoundEngine(private val context: android.content.Context) {
     private fun cacheFile(assetPath: String): java.io.File {
         val dir = java.io.File(context.filesDir, "snd").apply { mkdirs() }
         val out = java.io.File(dir, assetPath.substringAfterLast('/'))
-        if (!out.exists() || out.length() == 0L) {
+        // R-11.4: инвалидация кэша по размеру ассета — filesDir ПЕРЕЖИВАЕТ
+        // обновление APK, без этого после апдейта играли бы старые звуки
+        val expected = tryOrNull {
+            context.assets.open(assetPath).use { it.available().toLong() }
+        } ?: -1L
+        if (!out.exists() || out.length() == 0L || (expected > 0 && out.length() != expected)) {
             context.assets.open(assetPath).use { input ->
                 java.io.FileOutputStream(out).use { output -> input.copyTo(output) }
             }
