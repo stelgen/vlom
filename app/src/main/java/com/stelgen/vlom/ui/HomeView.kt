@@ -16,6 +16,7 @@ import com.stelgen.vlom.mcml.anim.TransitionType
 import com.stelgen.vlom.mcml.anim.VistaMotion
 import com.stelgen.vlom.mcml.render.DesignScale
 import com.stelgen.vlom.shell.AppRepository
+import com.stelgen.vlom.shell.HomeCategories
 import com.stelgen.vlom.shell.HomeLayout
 import com.stelgen.vlom.shell.HomeTile
 import com.stelgen.vlom.shell.SkinBitmaps
@@ -44,6 +45,13 @@ class HomeView(
     constructor(context: Context) : this(context, com.stelgen.vlom.shell.TileSettings())
 
     private val visible: List<HomeTile> = settings.visible
+    // R-12: Vista-стек категорий (демо PpDe5JZOYCo, кадры 6-9s)
+    private val categories: List<HomeCategories.Category> = HomeCategories.groups(settings.visible)
+    private var categoryIndex: Int = 0
+    // анимация смены категории (вертикальный съезд полосы + dim)
+    private var catFrom = 0f
+    private var catTo = 0f
+    private var catAnimStart = 0L
     private var focusedIndex: Int = 0
     // S5.x: сенсорный ввод — точка нажатия ACTION_DOWN
     private var touchDownX = 0f
@@ -103,20 +111,46 @@ class HomeView(
         sounds.play(SoundMap.UiEvent.PAGE_LEAVE)
     }
 
+    private fun currentCategory(): HomeCategories.Category =
+        categories.getOrNull(categoryIndex) ?: HomeCategories.Category("", emptyList())
+
+    private fun animateCategoryTo(target: Int) {
+        if (target !in categories.indices || target == categoryIndex) return
+        catFrom = categoryIndex.toFloat()
+        catTo = target.toFloat()
+        catAnimStart = System.currentTimeMillis()
+        categoryIndex = target
+        focusedIndex = 0
+        focusFrom = 0f
+        focusTo = 0f
+        onStripeMoved()
+        postInvalidateOnAnimation()
+    }
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        val cat = currentCategory()
         when (keyCode) {
             KeyEvent.KEYCODE_DPAD_LEFT -> if (focusedIndex > 0) {
                 animateFocusTo(focusedIndex - 1)
                 onStripeMoved()
                 return true
             }
-            KeyEvent.KEYCODE_DPAD_RIGHT -> if (focusedIndex < visible.size - 1) {
+            KeyEvent.KEYCODE_DPAD_RIGHT -> if (focusedIndex < cat.size - 1) {
                 animateFocusTo(focusedIndex + 1)
                 onStripeMoved()
                 return true
             }
+            KeyEvent.KEYCODE_DPAD_UP -> {
+                animateCategoryTo(categoryIndex - 1)
+                return true
+            }
+            KeyEvent.KEYCODE_DPAD_DOWN -> {
+                animateCategoryTo(categoryIndex + 1)
+                return true
+            }
             KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
-                activate(visible.getOrNull(focusedIndex) ?: return true)
+                val tile = cat.tiles.getOrNull(focusedIndex) ?: return true
+                activate(tile)
                 return true
             }
         }
@@ -135,7 +169,7 @@ class HomeView(
                 val slop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
                 val dir = HomeTouch.swipeDirection(touchDownX, event.x, touchDownY, event.y, slop)
                 when (dir) {
-                    1 -> if (focusedIndex < visible.size - 1) {
+                    1 -> if (focusedIndex < currentCategory().size - 1) {
                         animateFocusTo(focusedIndex + 1)
                         onStripeMoved()
                     }
@@ -143,19 +177,21 @@ class HomeView(
                         animateFocusTo(focusedIndex - 1)
                         onStripeMoved()
                     }
+                    2 -> animateCategoryTo(categoryIndex - 1)   // свайп вверх — категория выше
+                    -2 -> animateCategoryTo(categoryIndex + 1)  // свайп вниз — категория ниже
                     else -> {
                         val factor = scale.factor(width, height)
                         val dx = scale.offsetX(width, factor).toFloat()
                         val dy = scale.offsetY(height, factor).toFloat()
                         val map = HomeTouch.buildHitMap(
-                            HomeLayout.stripe(visible.size, focusedIndex.toFloat(), ThemeManager.tileScale(context)),
+                            HomeLayout.stripe(currentCategory().size, focusedIndex.toFloat(), ThemeManager.tileScale(context)),
                             factor,
                             dx,
                             dy,
                         )
                         val index = HomeTouch.hitTile(map, event.x, event.y)
                         if (index == focusedIndex) {
-                            activate(visible[index!!])
+                            currentCategory().tiles.getOrNull(index!!)?.let { activate(it) }
                         } else if (index != null) {
                             animateFocusTo(index)
                             onStripeMoved()
@@ -270,10 +306,47 @@ class HomeView(
         val focusCurrent = focusFrom + (focusTo - focusFrom) * ease
         if (t < 1f) postInvalidateOnAnimation()
 
-        val placements = HomeLayout.stripe(visible.size, focusCurrent, ThemeManager.tileScale(context))
+        // R-12: анимация смены категории (вертикальный съезд, 220мс, easeOutCubic)
+        val catEl = System.currentTimeMillis() - catAnimStart
+        val catT = (catEl.toFloat() / CAT_ANIM_MS).coerceIn(0f, 1f)
+        val catEase = VistaMotion.easeOutCubic(catT)
+        val slide = (1f - catEase) * 90f
+        if (catT < 1f) postInvalidateOnAnimation()
+
+        val cat = currentCategory()
+        val placements = HomeLayout.stripe(
+            cat.size,
+            focusCurrent.coerceIn(0f, (cat.size - 1).coerceAtLeast(0).toFloat()),
+            ThemeManager.tileScale(context),
+            STRIPE_CENTER_X,
+        )
 
         canvas.translate(dx, dy)
         canvas.scale(factor, factor)
+
+        // R-12: вертикальный watermark "start" слева (как в демо, кадр 8-9s)
+        paint.color = palette.text
+        paint.alpha = 46
+        paint.typeface = FontLoader.get(context, FontLoader.Style.SEMIBOLD)
+        paint.textSize = 120f
+        paint.textAlign = Paint.Align.LEFT
+        canvas.save()
+        canvas.rotate(-90f, 48f, 620f)
+        canvas.drawText("start", -560f, 620f, paint)
+        canvas.restore()
+        paint.alpha = 255
+
+        // R-12: колонка категорий Vista (вертикальный стек, кадр f_0007/f_0008)
+        paint.typeface = font
+        paint.textAlign = Paint.Align.LEFT
+        categories.forEachIndexed { i, category ->
+            val focused = i == categoryIndex
+            paint.textSize = if (focused) 44f else 36f
+            paint.color = palette.text
+            paint.alpha = if (focused) 255 else 90
+            canvas.drawText(category.label, 72f, 260f + i * 92f, paint)
+        }
+        paint.alpha = 255
 
         // R-8: каскадный старт в духе MCE — тайлы влетают слева направо
         // (задержка START_STAGGER_MS на индекс, влёт START_TILE_MS, easeOutCubic)
@@ -281,7 +354,7 @@ class HomeView(
         val entryActive = !skipEntry && entryEl < VistaMotion.START_TOTAL_MS
 
         placements.forEach { p ->
-            val tile = visible.getOrNull(p.index) ?: return@forEach
+            val tile = cat.tiles.getOrNull(p.index) ?: return@forEach
             if (entryActive) {
                 val delay = p.index * VistaMotion.START_STAGGER_MS
                 if (entryEl < delay) return@forEach // тайл ещё не появился
@@ -293,17 +366,18 @@ class HomeView(
                 drawTile(canvas, tile, p, p.index == focusedIndex)
                 paint.alpha = 255
                 canvas.restore()
+            } else if (catT < 1f) {
+                // R-12: съезд полосы при смене категории
+                canvas.save()
+                canvas.translate(0f, slide)
+                paint.alpha = (catEase * 255f).toInt().coerceIn(0, 255)
+                drawTile(canvas, tile, p, p.index == focusedIndex)
+                paint.alpha = 255
+                canvas.restore()
             } else {
                 drawTile(canvas, tile, p, p.index == focusedIndex)
             }
         }
-        // заголовок старт-скрина
-        paint.color = palette.text
-        paint.typeface = FontLoader.get(context, FontLoader.Style.SEMIBOLD)
-        paint.textSize = 42f
-        paint.textAlign = Paint.Align.LEFT
-        canvas.drawText("Vista", 60f, 120f, paint)
-
         if (entryActive) postInvalidateOnAnimation()
         canvas.restore()
     }
@@ -403,5 +477,8 @@ class HomeView(
     companion object {
         private const val TAG = "HomeView"
         private val FOCUS_ANIM_MS = VistaMotion.STRIPE_MS
+        private const val CAT_ANIM_MS = 220L
+        // R-12: центр полосы тайлов смещён вправо от колонки категорий (кадр f_0008)
+        private const val STRIPE_CENTER_X = 900f
     }
 }

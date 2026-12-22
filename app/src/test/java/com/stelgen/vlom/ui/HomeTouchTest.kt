@@ -72,8 +72,14 @@ class HomeTouchTest {
     }
 
     @Test
-    fun `swipeDirection vertical dominates (dx=10,dy=200) to 0`() {
-        assertEquals(0, HomeTouch.swipeDirection(100f, 110f, 100f, 300f, 10f))
+    fun `swipeDirection vertical dominates (dx=10,dy=200) to -2 category below`() {
+        // R-12: вертикаль — смена категории Vista-стека
+        assertEquals(-2, HomeTouch.swipeDirection(100f, 110f, 100f, 300f, 10f))
+    }
+
+    @Test
+    fun `swipeDirection vertical up (dy=-200) to +2 category above`() {
+        assertEquals(+2, HomeTouch.swipeDirection(100f, 110f, 300f, 100f, 10f))
     }
 
     @Test

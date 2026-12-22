@@ -48,7 +48,14 @@ object HomeLayout {
      * tileScale (0.9/1.0/1.1) умножает итоговый масштаб каждой ячейки
      * (масштаб тайлов из настроек, S2.4/TASK-03).
      */
-    fun stripe(count: Int, focused: Float, tileScale: Float = 1.0f): List<Placement> {
+    fun stripe(count: Int, focused: Float, tileScale: Float = 1.0f): List<Placement> =
+        stripe(count, focused, tileScale, BASIS_W / 2f)
+
+    /**
+     * R-12: вариант с явным горизонтальным центром (Vista-стек категорий:
+     * полоса тайлов смещена вправо от колонки категорий).
+     */
+    fun stripe(count: Int, focused: Float, tileScale: Float, centerX: Float): List<Placement> {
         require(count >= 0) { "count must be non-negative" }
         val fi = focused.coerceIn(0f, (count - 1).coerceAtLeast(0).toFloat())
 
@@ -81,7 +88,7 @@ object HomeLayout {
             val frac = fi - lo
             val focusCenter = if (lo == hi) centers[lo]
             else centers[lo] + (centers[hi] - centers[lo]) * frac
-            val delta = BASIS_W / 2f - focusCenter
+            val delta = centerX - focusCenter
             for (i in centers.indices) centers[i] += delta
         }
 

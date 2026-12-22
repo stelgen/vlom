@@ -56,6 +56,8 @@ object HomeTouch {
     /**
      * Направление свайпа: -1 = swipe вправо (предыдущий тайтл / prev),
      * +1 = swipe влево (следующий тайтл / next), 0 = нет swipe.
+     * R-12: вертикальные свайпы для Vista-стека категорий:
+     * +2 = swipe вверх (категория выше), -2 = swipe вниз (категория ниже).
      * Горизонталь доминирует: abs(dx) > abs(dy) и abs(dx) > slop.
      */
     fun swipeDirection(
@@ -69,6 +71,9 @@ object HomeTouch {
         val dy = upY - downY
         if (abs(dx) > abs(dy) && abs(dx) > slop) {
             return if (dx < 0f) +1 else -1
+        }
+        if (abs(dy) > slop) {
+            return if (dy < 0f) +2 else -2
         }
         return 0
     }
